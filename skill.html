@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills | Anas Khan</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #050505;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Background Glow */
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: -1;
+        }
+
+        body::before {
+            background: #00f7ff;
+            top: 10%;
+            left: -100px;
+            opacity: 0.15;
+        }
+
+        body::after {
+            background: #8a2be2;
+            right: -100px;
+            bottom: 5%;
+            opacity: 0.18;
+        }
+
+        /* Navbar */
+        .navbar {
+            width: 100%;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(5, 5, 5, 0.75);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #00f7ff;
+            text-shadow: 0 0 15px #00f7ff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links .active {
+            color: #00f7ff;
+            text-shadow: 0 0 10px #00f7ff;
+        }
+
+        /* Skills Section */
+        .skills-section {
+            min-height: calc(100vh - 80px);
+            padding: 80px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title span {
+            color: #00f7ff;
+            font-size: 16px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .section-title h1 {
+            font-size: clamp(40px, 6vw, 70px);
+            margin-top: 10px;
+            background: linear-gradient(90deg, #fff, #00f7ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-title p {
+            color: #aaa;
+            margin-top: 15px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.7;
+        }
+
+        /* Skills Grid */
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .skill-card {
+            position: relative;
+            padding: 30px;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.12);
+            backdrop-filter: blur(15px);
+            overflow: hidden;
+            transition: 0.4s;
+        }
+
+        .skill-card::before {
+            content: "";
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background: #00f7ff;
+            border-radius: 50%;
+            filter: blur(70px);
+            opacity: 0;
+            transition: 0.4s;
+            top: -50px;
+            right: -50px;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            border-color: #00f7ff;
+            box-shadow: 0 15px 40px rgba(0,247,255,0.15);
+        }
+
+        .skill-card:hover::before {
+            opacity: 0.25;
+        }
+
+        .skill-icon {
+            width: 65px;
+            height: 65px;
+            border-radius: 18px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0,247,255,0.08);
+            border: 1px solid rgba(0,247,255,0.3);
+            font-size: 28px;
+            color: #00f7ff;
+            margin-bottom: 20px;
+        }
+
+        .skill-card h2 {
+            font-size: 23px;
+            margin-bottom: 10px;
+        }
+
+        .skill-card p {
+            color: #aaa;
+            line-height: 1.6;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        /* Progress */
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+        .progress-info span:last-child {
+            color: #00f7ff;
+        }
+
+        .progress-bar {
+            height: 8px;
+            width: 100%;
+            background: rgba(255,255,255,0.08);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            width: 0;
+            border-radius: 20px;
+            background: linear-gradient(90deg, #00f7ff, #008cff);
+            box-shadow: 0 0 15px #00f7ff;
+            transition: width 1.5s ease;
+        }
+
+        /* Bottom Stats */
+        .skills-stats {
+            max-width: 900px;
+            margin: 60px auto 0;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 25px;
+            border-radius: 18px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .stat h2 {
+            color: #00f7ff;
+            font-size: 35px;
+        }
+
+        .stat p {
+            color: #aaa;
+            margin-top: 8px;
+        }
+
+        /* Button */
+        .back-btn {
+            display: block;
+            width: fit-content;
+            margin: 45px auto 0;
+            padding: 13px 28px;
+            border-radius: 30px;
+            border: 1px solid #00f7ff;
+            color: #00f7ff;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #00f7ff;
+            color: #000;
+            box-shadow: 0 0 25px #00f7ff;
+        }
+
+        /* Tablet */
+        @media (max-width: 900px) {
+            .skills-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 18px 5%;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .skills-section {
+                padding: 60px 5%;
+            }
+
+            .skills-container {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                margin-bottom: 40px;
+            }
+
+            .skill-card {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">ANAS.</div>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="skill.html" class="active">Skills</a></li>
+            <li><a href="Projects.html">Projects</a></li>
+            <li><a href="About.html">About</a></li>
+            <li><a href="Contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+
+    <!-- Skills Section -->
+    <section class="skills-section">
+
+        <div class="section-title">
+            <span>My Expertise</span>
+            <h1>My Skills</h1>
+            <p>
+                I love creating modern, responsive and interactive websites
+                using modern web technologies.
+            </p>
+        </div>
+
+
+        <div class="skills-container">
+
+            <!-- HTML -->
+            <div class="skill-card">
+                <div class="skill-icon">🌐</div>
+
+                <h2>HTML</h2>
+
+                <p>
+                    Creating clean, semantic and well-structured
+                    website layouts.
+                </p>
+
+                <div class="progress-info">
+                    <span>Experience</span>
+                    <span>95%</span>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress" data-width="95%"></div>
+                </div>
+            </div>
+
+
+            <!-- CSS -->
+            <div class="skill-card">
+                <div class="skill-icon">🎨</div>
+
+                <h2>CSS</h2>
+
+                <p>
+                    Designing modern responsive interfaces with
+                    animations and beautiful effects.
+                </p>
+
+                <div class="progress-info">
+                    <span>Experience</span>
+                    <span>90%</span>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress" data-width="90%"></div>
+                </div>
+            </div>
+
+
+            <!-- JavaScript -->
+            <div class="skill-card">
+                <div class="skill-icon">⚡</div>
+
+                <h2>JavaScript</h2>
+
+                <p>
+                    Adding interactive functionality and dynamic
+                    behavior to websites.
+                </p>
+
+                <div class="progress-info">
+                    <span>Experience</span>
+                    <span>80%</span>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress" data-width="80%"></div>
+                </div>
+            </div>
+
+
+            <!-- Responsive Design -->
+            <div class="skill-card">
+                <div class="skill-icon">📱</div>
+
+                <h2>Responsive Design</h2>
+
+                <p>
+                    Building websites that work perfectly on mobile,
+                    tablet and laptop devices.
+                </p>
+
+                <div class="progress-info">
+                    <span>Experience</span>
+                    <span>92%</span>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress" data-width="92%"></div>
+                </div>
+            </div>
+
+
+            <!-- GitHub -->
+            <div class="skill-card">
+                <div class="skill-icon">🚀</div>
+
+                <h2>Git & GitHub</h2>
+
+                <p>
+                    Managing projects, version control and
+                    publishing code online.
+                </p>
+
+                <div class="progress-info">
+                    <span>Experience</span>
+                    <span>75%</span>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress" data-width="75%"></div>
+                </div>
+            </div>
+
+
+            <!-- UI/UX -->
+            <div class="skill-card">
+                <div class="skill-icon">✨</div>
+
+                <h2>UI / UX Design</h2>
+
+                <p>
+                    Creating clean, attractive and user-friendly
+                    website experiences.
+                </p>
+
+                <div class="progress-info">
+                    <span>Experience</span>
+                    <span>85%</span>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress" data-width="85%"></div>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- Stats -->
+        <div class="skills-stats">
+
+            <div class="stat">
+                <h2 class="counter" data-target="10">0</h2>
+                <p>Projects Completed</p>
+            </div>
+
+            <div class="stat">
+                <h2 class="counter" data-target="6">0</h2>
+                <p>Core Skills</p>
+            </div>
+
+            <div class="stat">
+                <h2 class="counter" data-target="100">0</h2>
+                <p>Learning Mindset %</p>
+            </div>
+
+        </div>
+
+
+        <a href="#" class="back-btn">Explore My Projects →</a>
+
+    </section>
+
+
+    <script>
+
+        // Progress Bar Animation
+        const progressBars = document.querySelectorAll(".progress");
+
+        const progressObserver = new IntersectionObserver((entries) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    const width = entry.target.getAttribute("data-width");
+
+                    entry.target.style.width = width;
+
+                }
+
+            });
+
+        }, {
+            threshold: 0.4
+        });
+
+
+        progressBars.forEach(bar => {
+            progressObserver.observe(bar);
+        });
+
+
+        // Counter Animation
+        const counters = document.querySelectorAll(".counter");
+
+        counters.forEach(counter => {
+
+            const target = Number(counter.getAttribute("data-target"));
+
+            let current = 0;
+
+            const updateCounter = () => {
+
+                const increment = Math.ceil(target / 50);
+
+                if (current < target) {
+
+                    current += increment;
+
+                    if (current > target) {
+                        current = target;
+                    }
+
+                    counter.textContent = current;
+
+                    setTimeout(updateCounter, 30);
+
+                }
+
+            };
+
+            updateCounter();
+
+        });
+
+
+        // Card 3D Tilt Effect
+        const cards = document.querySelectorAll(".skill-card");
+
+        cards.forEach(card => {
+
+            card.addEventListener("mousemove", (e) => {
+
+                const rect = card.getBoundingClientRect();
+
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+
+                const rotateX = ((y - centerY) / centerY) * -5;
+                const rotateY = ((x - centerX) / centerX) * 5;
+
+                card.style.transform =
+                    `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px)`;
+
+            });
+
+
+            card.addEventListener("mouseleave", () => {
+
+                card.style.transform =
+                    "perspective(800px) rotateX(0) rotateY(0) translateY(0)";
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>

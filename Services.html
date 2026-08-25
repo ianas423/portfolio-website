@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | Anas Khan</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #050505;
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Background Glow */
+
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            width: 330px;
+            height: 330px;
+            border-radius: 50%;
+            filter: blur(110px);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        body::before {
+            background: #00f7ff;
+            top: 10%;
+            left: -130px;
+            opacity: .14;
+        }
+
+        body::after {
+            background: #8a2be2;
+            right: -130px;
+            bottom: 5%;
+            opacity: .18;
+        }
+
+        /* Navbar */
+
+        .navbar {
+            width: 100%;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(5, 5, 5, .78);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255,255,255,.1);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #00f7ff;
+            text-shadow: 0 0 15px #00f7ff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links .active {
+            color: #00f7ff;
+            text-shadow: 0 0 10px #00f7ff;
+        }
+
+        .menu-btn {
+            display: none;
+            color: #00f7ff;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        /* Services Section */
+
+        .services-section {
+            min-height: 100vh;
+            padding: 80px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title span {
+            color: #00f7ff;
+            font-size: 14px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .section-title h1 {
+            font-size: clamp(42px, 6vw, 70px);
+            margin: 12px 0;
+
+            background: linear-gradient(
+                90deg,
+                #fff,
+                #00f7ff
+            );
+
+            -webkit-background-clip: text;
+             background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-title p {
+            max-width: 650px;
+            margin: auto;
+            color: #999;
+            line-height: 1.7;
+        }
+
+        /* Services Grid */
+
+        .services-container {
+            max-width: 1200px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 25px;
+        }
+
+        /* Service Card */
+
+        .service-card {
+            position: relative;
+            padding: 35px 30px;
+            min-height: 360px;
+
+            border-radius: 24px;
+
+            background: rgba(255,255,255,.05);
+
+            border: 1px solid rgba(255,255,255,.12);
+
+            backdrop-filter: blur(15px);
+
+            overflow: hidden;
+
+            transition:
+                transform .25s,
+                border .3s,
+                box-shadow .3s;
+
+            transform-style: preserve-3d;
+        }
+
+        .service-card::before {
+            content: "";
+
+            position: absolute;
+
+            width: 150px;
+            height: 150px;
+
+            border-radius: 50%;
+
+            background: #00f7ff;
+
+            filter: blur(80px);
+
+            opacity: 0;
+
+            right: -70px;
+            top: -70px;
+
+            transition: .4s;
+        }
+
+        .service-card:hover::before {
+            opacity: .22;
+        }
+
+        .service-card:hover {
+            border-color: #00f7ff;
+
+            box-shadow:
+                0 20px 55px rgba(0,247,255,.15);
+        }
+
+        /* Number */
+
+        .service-number {
+            position: absolute;
+
+            top: 15px;
+            right: 20px;
+
+            font-size: 55px;
+            font-weight: bold;
+
+            color: rgba(255,255,255,.04);
+        }
+
+        /* Icon */
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 20px;
+
+            background: rgba(0,247,255,.08);
+
+            border: 1px solid rgba(0,247,255,.25);
+
+            font-size: 30px;
+
+            margin-bottom: 25px;
+
+            box-shadow:
+                inset 0 0 25px rgba(0,247,255,.05);
+        }
+
+        .service-card h2 {
+            font-size: 23px;
+            margin-bottom: 13px;
+        }
+
+        .service-card p {
+            color: #999;
+            line-height: 1.7;
+            font-size: 14px;
+            margin-bottom: 22px;
+        }
+
+        /* Tags */
+
+        .service-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 25px;
+        }
+
+        .service-tags span {
+            padding: 6px 11px;
+
+            border-radius: 20px;
+
+            color: #00f7ff;
+
+            background: rgba(0,247,255,.06);
+
+            border: 1px solid rgba(0,247,255,.18);
+
+            font-size: 11px;
+        }
+
+        /* Details Button */
+
+        .details-btn {
+            border: 1px solid #00f7ff;
+            background: transparent;
+            color: #00f7ff;
+
+            padding: 10px 18px;
+
+            border-radius: 25px;
+
+            cursor: pointer;
+
+            transition: .3s;
+        }
+
+        .details-btn:hover {
+            background: #00f7ff;
+            color: #000;
+
+            box-shadow:
+                0 0 20px #00f7ff;
+        }
+
+        /* Stats */
+
+        .services-stats {
+            max-width: 900px;
+            margin: 70px auto 0;
+
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 20px;
+        }
+
+        .stat {
+            text-align: center;
+
+            padding: 25px;
+
+            border-radius: 20px;
+
+            background: rgba(255,255,255,.04);
+
+            border: 1px solid rgba(255,255,255,.1);
+
+            transition: .3s;
+        }
+
+        .stat:hover {
+            transform: translateY(-7px);
+            border-color: #00f7ff;
+        }
+
+        .stat h2 {
+            color: #00f7ff;
+            font-size: 36px;
+        }
+
+        .stat p {
+            color: #999;
+            margin-top: 8px;
+        }
+
+        /* CTA */
+
+        .cta {
+            max-width: 900px;
+            margin: 70px auto 0;
+
+            text-align: center;
+
+            padding: 50px 30px;
+
+            border-radius: 25px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(0,247,255,.08),
+                    rgba(138,43,226,.08)
+                );
+
+            border: 1px solid rgba(0,247,255,.18);
+        }
+
+        .cta h2 {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .cta p {
+            color: #999;
+            margin-bottom: 25px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+
+            padding: 13px 28px;
+
+            border-radius: 30px;
+
+            background: #00f7ff;
+
+            color: #000;
+
+            text-decoration: none;
+
+            font-weight: bold;
+
+            transition: .3s;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 25px #00f7ff;
+        }
+
+        /* Modal */
+
+        .modal {
+            position: fixed;
+
+            inset: 0;
+
+            display: none;
+
+            align-items: center;
+            justify-content: center;
+
+            padding: 20px;
+
+            background: rgba(0,0,0,.75);
+
+            backdrop-filter: blur(8px);
+
+            z-index: 2000;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            width: 100%;
+            max-width: 550px;
+
+            padding: 35px;
+
+            border-radius: 25px;
+
+            background: #0b0b0b;
+
+            border: 1px solid #00f7ff;
+
+            box-shadow:
+                0 0 45px rgba(0,247,255,.2);
+
+            position: relative;
+
+            animation: modalIn .3s ease;
+        }
+
+        @keyframes modalIn {
+            from {
+                transform: scale(.8);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .close-btn {
+            position: absolute;
+
+            right: 20px;
+            top: 15px;
+
+            border: none;
+            background: none;
+
+            color: #fff;
+
+            font-size: 28px;
+
+            cursor: pointer;
+        }
+
+        .close-btn:hover {
+            color: #00f7ff;
+        }
+
+        .modal-content h2 {
+            color: #00f7ff;
+            margin-bottom: 15px;
+        }
+
+        .modal-content p {
+            color: #aaa;
+            line-height: 1.8;
+        }
+
+        /* Tablet */
+
+        @media (max-width: 950px) {
+
+            .services-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .nav-links {
+                gap: 17px;
+            }
+        }
+
+        /* Mobile */
+
+        @media (max-width: 650px) {
+
+            .navbar {
+                padding: 18px 5%;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+
+                position: absolute;
+
+                top: 70px;
+                left: 0;
+
+                width: 100%;
+
+                padding: 25px;
+
+                flex-direction: column;
+
+                align-items: center;
+
+                background: rgba(5,5,5,.97);
+
+                border-bottom:
+                    1px solid rgba(255,255,255,.1);
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .services-section {
+                padding: 60px 5%;
+            }
+
+            .services-container {
+                grid-template-columns: 1fr;
+            }
+
+            .services-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .service-card {
+                min-height: auto;
+            }
+
+            .modal-content {
+                padding: 30px 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            ANAS.
+        </div>
+
+        <ul class="nav-links" id="navLinks">
+
+            <li>
+                <a href="index.html">Home</a>
+            </li>
+
+            <li>
+                <a href="About.html">About</a>
+            </li>
+
+            <li>
+                <a href="skill.html">Skills</a>
+            </li>
+
+            <li>
+                <a href="Projects.html">Projects</a>
+            </li>
+
+            <li>
+                <a href="Education.html">Education</a>
+            </li>
+
+            <li>
+                <a href="Serviceshtml" class="active">Services</a>
+            </li>
+
+            <li>
+                <a href="Contact.html">Contact</a>
+            </li>
+
+        </ul>
+
+        <div class="menu-btn" id="menuBtn">
+            ☰
+        </div>
+
+    </nav>
+
+
+    <!-- SERVICES -->
+
+    <section class="services-section">
+
+        <div class="section-title">
+
+            <span>What I Do</span>
+
+            <h1>My Services</h1>
+
+            <p>
+                I create modern, responsive and interactive digital
+                experiences using clean code and creative design.
+            </p>
+
+        </div>
+
+
+        <div class="services-container">
+
+
+            <!-- SERVICE 1 -->
+
+            <div class="service-card">
+
+                <div class="service-number">01</div>
+
+                <div class="service-icon">
+                    🌐
+                </div>
+
+                <h2>Web Development</h2>
+
+                <p>
+                    Building modern and responsive websites with clean
+                    structure, smooth animations and interactive elements.
+                </p>
+
+                <div class="service-tags">
+                    <span>HTML</span>
+                    <span>CSS</span>
+                    <span>JavaScript</span>
+                </div>
+
+                <button
+                    class="details-btn"
+                    data-title="Web Development"
+                    data-text="I build responsive and modern websites that work smoothly across mobile, tablet and desktop devices. I focus on clean HTML, modern CSS and interactive JavaScript."
+                >
+                    View Details →
+                </button>
+
+            </div>
+
+
+            <!-- SERVICE 2 -->
+
+            <div class="service-card">
+
+                <div class="service-number">02</div>
+
+                <div class="service-icon">
+                    🎨
+                </div>
+
+                <h2>UI / UX Design</h2>
+
+                <p>
+                    Designing clean, attractive and user-friendly
+                    interfaces with modern visual effects.
+                </p>
+
+                <div class="service-tags">
+                    <span>UI Design</span>
+                    <span>UX</span>
+                    <span>Figma</span>
+                </div>
+
+                <button
+                    class="details-btn"
+                    data-title="UI / UX Design"
+                    data-text="I create visually attractive interfaces with a strong focus on usability, spacing, typography, colors and responsive layouts."
+                >
+                    View Details →
+                </button>
+
+            </div>
+
+
+            <!-- SERVICE 3 -->
+
+            <div class="service-card">
+
+                <div class="service-number">03</div>
+
+                <div class="service-icon">
+                    📱
+                </div>
+
+                <h2>Responsive Design</h2>
+
+                <p>
+                    Making websites adapt perfectly to mobile phones,
+                    tablets, laptops and large screens.
+                </p>
+
+                <div class="service-tags">
+                    <span>Mobile</span>
+                    <span>Tablet</span>
+                    <span>Desktop</span>
+                </div>
+
+                <button
+                    class="details-btn"
+                    data-title="Responsive Design"
+                    data-text="I make websites responsive so that layouts, cards, navigation menus and content look good on different screen sizes."
+                >
+                    View Details →
+                </button>
+
+            </div>
+
+
+            <!-- SERVICE 4 -->
+
+            <div class="service-card">
+
+                <div class="service-number">04</div>
+
+                <div class="service-icon">
+                    ⚡
+                </div>
+
+                <h2>JavaScript Development</h2>
+
+                <p>
+                    Adding dynamic functionality and interactive
+                    features to websites using JavaScript.
+                </p>
+
+                <div class="service-tags">
+                    <span>JavaScript</span>
+                    <span>DOM</span>
+                    <span>Animation</span>
+                </div>
+
+                <button
+                    class="details-btn"
+                    data-title="JavaScript Development"
+                    data-text="I use JavaScript to create interactive components such as calculators, to-do lists, filters, modals, counters, animations and dynamic website features."
+                >
+                    View Details →
+                </button>
+
+            </div>
+
+
+            <!-- SERVICE 5 -->
+
+            <div class="service-card">
+
+                <div class="service-number">05</div>
+
+                <div class="service-icon">
+                    🚀
+                </div>
+
+                <h2>Website Optimization</h2>
+
+                <p>
+                    Improving website structure, responsiveness and
+                    user experience for smoother performance.
+                </p>
+
+                <div class="service-tags">
+                    <span>Clean Code</span>
+                    <span>UX</span>
+                    <span>Performance</span>
+                </div>
+
+                <button
+                    class="details-btn"
+                    data-title="Website Optimization"
+                    data-text="I focus on clean structure, responsive layouts, optimized styling and better user interaction to make websites easier to use."
+                >
+                    View Details →
+                </button>
+
+            </div>
+
+
+            <!-- SERVICE 6 -->
+
+            <div class="service-card">
+
+                <div class="service-number">06</div>
+
+                <div class="service-icon">
+                    💻
+                </div>
+
+                <h2>Portfolio Websites</h2>
+
+                <p>
+                    Creating professional personal portfolios to
+                    showcase skills, projects, education and achievements.
+                </p>
+
+                <div class="service-tags">
+                    <span>Portfolio</span>
+                    <span>3D UI</span>
+                    <span>Animation</span>
+                </div>
+
+                <button
+                    class="details-btn"
+                    data-title="Portfolio Websites"
+                    data-text="I create modern portfolio websites with sections for About, Skills, Projects, Education, Services, Achievements, Experience, Testimonials and Contact."
+                >
+                    View Details →
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- STATS -->
+
+        <div class="services-stats">
+
+            <div class="stat">
+
+                <h2 class="counter" data-target="6">
+                    0
+                </h2>
+
+                <p>
+                    Services
+                </p>
+
+            </div>
+
+
+            <div class="stat">
+
+                <h2 class="counter" data-target="10">
+                    0
+                </h2>
+
+                <p>
+                    Projects
+                </p>
+
+            </div>
+
+
+            <div class="stat">
+
+                <h2 class="counter" data-target="100">
+                    0
+                </h2>
+
+                <p>
+                    Dedication %
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- CTA -->
+
+        <div class="cta">
+
+            <h2>
+                Have a Project in Mind?
+            </h2>
+
+            <p>
+                Let's create something modern and amazing together.
+            </p>
+
+            <a href="#" class="cta-btn">
+                Contact Me →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- MODAL -->
+
+    <div class="modal" id="serviceModal">
+
+        <div class="modal-content">
+
+            <button class="close-btn" id="closeModal">
+                ×
+            </button>
+
+            <h2 id="modalTitle">
+                Service
+            </h2>
+
+            <p id="modalText">
+                Service details.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        /* MOBILE MENU */
+
+        const menuBtn =
+            document.getElementById("menuBtn");
+
+        const navLinks =
+            document.getElementById("navLinks");
+
+        menuBtn.addEventListener("click", () => {
+
+            navLinks.classList.toggle("show");
+
+        });
+
+
+        /* COUNTER ANIMATION */
+
+        const counters =
+            document.querySelectorAll(".counter");
+
+        const counterObserver =
+            new IntersectionObserver(
+                (entries, observer) => {
+
+                    entries.forEach(entry => {
+
+                        if (!entry.isIntersecting) {
+                            return;
+                        }
+
+                        const counter = entry.target;
+
+                        const target =
+                            Number(
+                                counter.getAttribute(
+                                    "data-target"
+                                )
+                            );
+
+                        let current = 0;
+
+                        const updateCounter = () => {
+
+                            const increment =
+                                Math.ceil(
+                                    target / 40
+                                );
+
+                            if (current < target) {
+
+                                current += increment;
+
+                                if (current > target) {
+                                    current = target;
+                                }
+
+                                counter.textContent =
+                                    current;
+
+                                setTimeout(
+                                    updateCounter,
+                                    35
+                                );
+
+                            }
+
+                        };
+
+                        updateCounter();
+
+                        observer.unobserve(counter);
+
+                    });
+
+                },
+                {
+                    threshold: .5
+                }
+            );
+
+
+        counters.forEach(counter => {
+
+            counterObserver.observe(counter);
+
+        });
+
+
+        /* 3D CARD EFFECT */
+
+        const cards =
+            document.querySelectorAll(
+                ".service-card"
+            );
+
+        cards.forEach(card => {
+
+            card.addEventListener(
+                "mousemove",
+                (e) => {
+
+                    const rect =
+                        card.getBoundingClientRect();
+
+                    const x =
+                        e.clientX - rect.left;
+
+                    const y =
+                        e.clientY - rect.top;
+
+                    const centerX =
+                        rect.width / 2;
+
+                    const centerY =
+                        rect.height / 2;
+
+                    const rotateX =
+                        ((y - centerY) /
+                        centerY) * -5;
+
+                    const rotateY =
+                        ((x - centerX) /
+                        centerX) * 5;
+
+                    card.style.transform =
+                        `perspective(900px)
+                        rotateX(${rotateX}deg)
+                        rotateY(${rotateY}deg)
+                        translateY(-8px)`;
+
+                }
+            );
+
+
+            card.addEventListener(
+                "mouseleave",
+                () => {
+
+                    card.style.transform =
+                        "perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0)";
+
+                }
+            );
+
+        });
+
+
+        /* SERVICE MODAL */
+
+        const modal =
+            document.getElementById(
+                "serviceModal"
+            );
+
+        const modalTitle =
+            document.getElementById(
+                "modalTitle"
+            );
+
+        const modalText =
+            document.getElementById(
+                "modalText"
+            );
+
+        const closeModal =
+            document.getElementById(
+                "closeModal"
+            );
+
+        const detailButtons =
+            document.querySelectorAll(
+                ".details-btn"
+            );
+
+
+        detailButtons.forEach(button => {
+
+            button.addEventListener(
+                "click",
+                () => {
+
+                    const title =
+                        button.getAttribute(
+                            "data-title"
+                        );
+
+                    const text =
+                        button.getAttribute(
+                            "data-text"
+                        );
+
+                    modalTitle.textContent =
+                        title;
+
+                    modalText.textContent =
+                        text;
+
+                    modal.classList.add("show");
+
+                }
+            );
+
+        });
+
+
+        /* CLOSE MODAL */
+
+        closeModal.addEventListener(
+            "click",
+            () => {
+
+                modal.classList.remove("show");
+
+            }
+        );
+
+
+        /* CLICK OUTSIDE MODAL */
+
+        modal.addEventListener(
+            "click",
+            (e) => {
+
+                if (e.target === modal) {
+
+                    modal.classList.remove(
+                        "show"
+                    );
+
+                }
+
+            }
+        );
+
+
+        /* ESC KEY */
+
+        document.addEventListener(
+            "keydown",
+            (e) => {
+
+                if (e.key === "Escape") {
+
+                    modal.classList.remove(
+                        "show"
+                    );
+
+                }
+
+            }
+        );
+
+    </script>
+
+</body>
+</html>

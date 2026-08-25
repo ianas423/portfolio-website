@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Education | Anas Khan</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #050505;
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* BACKGROUND GLOW */
+
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            filter: blur(110px);
+            z-index: -1;
+        }
+
+        body::before {
+            background: #00f7ff;
+            top: 10%;
+            left: -120px;
+            opacity: .15;
+        }
+
+        body::after {
+            background: #8a2be2;
+            right: -120px;
+            bottom: 10%;
+            opacity: .18;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            width: 100%;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            background: rgba(5, 5, 5, .78);
+            backdrop-filter: blur(15px);
+
+            border-bottom: 1px solid rgba(255,255,255,.1);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #00f7ff;
+            text-shadow: 0 0 15px #00f7ff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links .active {
+            color: #00f7ff;
+            text-shadow: 0 0 10px #00f7ff;
+        }
+
+        .menu-btn {
+            display: none;
+            color: #00f7ff;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        /* EDUCATION */
+
+        .education-section {
+            padding: 80px 8%;
+            min-height: 100vh;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-title span {
+            color: #00f7ff;
+            font-size: 14px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .section-title h1 {
+            font-size: clamp(42px, 6vw, 70px);
+            margin: 12px 0;
+
+            background: linear-gradient(
+                90deg,
+                #fff,
+                #00f7ff
+            );
+
+            -webkit-background-clip: text;background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-title p {
+            max-width: 650px;
+            margin: auto;
+            color: #999;
+            line-height: 1.7;
+        }
+
+        /* TIMELINE */
+
+        .timeline {
+            position: relative;
+            max-width: 1050px;
+            margin: auto;
+        }
+
+        /* CENTER LINE */
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+
+            width: 3px;
+            height: 100%;
+
+            background: linear-gradient(
+                to bottom,
+                transparent,
+                #00f7ff,
+                #8a2be2,
+                transparent
+            );
+
+            left: 50%;
+            transform: translateX(-50%);
+
+            box-shadow: 0 0 15px #00f7ff;
+        }
+
+        /* ITEM */
+
+        .timeline-item {
+            position: relative;
+            width: 50%;
+            padding: 20px 45px;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: .8s ease;
+        }
+
+        .timeline-item.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            text-align: left;
+        }
+
+        /* DOT */
+
+        .timeline-dot {
+            position: absolute;
+
+            width: 20px;
+            height: 20px;
+
+            top: 35px;
+
+            border-radius: 50%;
+
+            background: #00f7ff;
+
+            box-shadow:
+                0 0 10px #00f7ff,
+                0 0 25px #00f7ff;
+
+            z-index: 5;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-dot {
+            right: -10px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-dot {
+            left: -10px;
+        }
+
+        /* CARD */
+
+        .education-card {
+            padding: 30px;
+
+            border-radius: 22px;
+
+            background: rgba(255,255,255,.05);
+
+            border: 1px solid rgba(255,255,255,.12);
+
+            backdrop-filter: blur(15px);
+
+            transition: .4s;
+
+            transform-style: preserve-3d;
+        }
+
+        .education-card:hover {
+            border-color: #00f7ff;
+
+            box-shadow:
+                0 20px 50px rgba(0,247,255,.13);
+
+            transform:
+                translateY(-8px)
+                scale(1.02);
+        }
+
+        .education-icon {
+            width: 60px;
+            height: 60px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 18px;
+
+            background: rgba(0,247,255,.08);
+
+            border: 1px solid rgba(0,247,255,.25);
+
+            font-size: 27px;
+
+            margin-bottom: 18px;
+        }
+
+        .timeline-item:nth-child(odd)
+        .education-icon {
+            margin-left: auto;
+        }
+
+        .education-year {
+            display: inline-block;
+
+            padding: 7px 14px;
+
+            border-radius: 20px;
+
+            background: rgba(0,247,255,.08);
+
+            border: 1px solid rgba(0,247,255,.25);
+
+            color: #00f7ff;
+
+            font-size: 13px;
+
+            margin-bottom: 15px;
+        }
+
+        .education-card h2 {
+            font-size: 23px;
+            margin-bottom: 8px;
+        }
+
+        .education-card h3 {
+            color: #00f7ff;
+            font-size: 15px;
+            margin-bottom: 15px;
+        }
+
+        .education-card p {
+            color: #999;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        /* STATS */
+
+        .education-stats {
+            max-width: 900px;
+            margin: 70px auto 0;
+
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+
+            gap: 20px;
+        }
+
+        .stat {
+            text-align: center;
+
+            padding: 25px;
+
+            background: rgba(255,255,255,.04);
+
+            border: 1px solid rgba(255,255,255,.1);
+
+            border-radius: 18px;
+
+            transition: .3s;
+        }
+
+        .stat:hover {
+            border-color: #00f7ff;
+            transform: translateY(-5px);
+        }
+
+        .stat h2 {
+            color: #00f7ff;
+            font-size: 35px;
+        }
+
+        .stat p {
+            color: #999;
+            margin-top: 8px;
+        }
+
+        /* BUTTON */
+
+        .back-btn {
+            display: block;
+
+            width: fit-content;
+
+            margin: 45px auto 0;
+
+            padding: 12px 25px;
+
+            border-radius: 30px;
+
+            color: #00f7ff;
+
+            text-decoration: none;
+
+            border: 1px solid #00f7ff;
+
+            transition: .3s;
+        }
+
+        .back-btn:hover {
+            background: #00f7ff;
+            color: #000;
+
+            box-shadow:
+                0 0 25px #00f7ff;
+        }
+
+        /* TABLET */
+
+        @media (max-width: 900px) {
+
+            .nav-links {
+                gap: 17px;
+            }
+
+            .timeline-item {
+                padding: 20px 30px;
+            }
+
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 650px) {
+
+            .navbar {
+                padding: 18px 5%;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+
+                position: absolute;
+
+                top: 70px;
+                left: 0;
+
+                width: 100%;
+
+                padding: 25px;
+
+                flex-direction: column;
+
+                align-items: center;
+
+                background: rgba(5,5,5,.97);
+
+                border-bottom:
+                    1px solid rgba(255,255,255,.1);
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .education-section {
+                padding: 60px 5%;
+            }
+
+            .section-title {
+                margin-bottom: 50px;
+            }
+
+            /* MOBILE TIMELINE */
+
+            .timeline::before {
+                left: 10px;
+            }
+
+            .timeline-item,
+            .timeline-item:nth-child(even),
+            .timeline-item:nth-child(odd) {
+
+                width: 100%;
+
+                left: 0;
+
+                padding:
+                    20px 0 20px 40px;
+
+                text-align: left;
+            }
+
+            .timeline-dot,
+            .timeline-item:nth-child(odd) .timeline-dot,
+            .timeline-item:nth-child(even) .timeline-dot {
+
+                left: 0;
+                right: auto;
+
+                width: 20px;
+                height: 20px;
+            }
+
+            .timeline-item:nth-child(odd)
+            .education-icon {
+                margin-left: 0;
+            }
+
+            .education-stats {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            ANAS.
+        </div>
+
+        <ul class="nav-links" id="navLinks">
+
+            <li>
+                <a href="index.html">Home</a>
+            </li>
+            
+
+            <li>
+                <a href="About.html">About</a>
+            </li>
+
+            <li>
+                <a href="skill.html">Skills</a>
+            </li>
+
+            <li>
+                <a href="Projects.html">Projects</a>
+            </li>
+
+            <li>
+                <a href="Education.html" class="active">Education</a>
+            </li>
+
+            <li>
+                <a href="Contact.html">Contact</a>
+            </li>
+
+        </ul>
+
+        <div class="menu-btn" id="menuBtn">
+            ☰
+        </div>
+
+    </nav>
+
+
+    <!-- EDUCATION SECTION -->
+
+    <section class="education-section">
+
+        <div class="section-title">
+
+            <span>My Journey</span>
+
+            <h1>Education</h1>
+
+            <p>
+                My educational journey has helped me build a strong
+                foundation in software engineering, programming and
+                modern web development.
+            </p>
+
+        </div>
+
+
+        <!-- TIMELINE -->
+
+        <div class="timeline">
+
+
+            <!-- UNIVERSITY -->
+
+            <div class="timeline-item">
+
+                <div class="timeline-dot"></div>
+
+                <div class="education-card">
+
+                    <div class="education-icon">
+                        🎓
+                    </div>
+
+                    <span class="education-year">
+                        2023 - Present
+                    </span>
+
+                    <h2>
+                        Bachelor of Software Engineering
+                    </h2>
+
+                    <h3>
+                        Islamia University Peshawar
+                    </h3>
+
+                    <p>
+                        Studying software engineering with a focus on
+                        programming, software development, databases,
+                        networking and modern technologies.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- INTERMEDIATE -->
+
+            <div class="timeline-item">
+
+                <div class="timeline-dot"></div>
+
+                <div class="education-card">
+
+                    <div class="education-icon">
+                        📚
+                    </div>
+
+                    <span class="education-year">
+                        2020 - 2022
+                    </span>
+
+                    <h2>
+                        Intermediate
+                    </h2>
+
+                    <h3>
+                        Higher Secondary Education
+                    </h3>
+
+                    <p>
+                        Completed intermediate education and developed
+                        an interest in computer science and technology.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- SCHOOL -->
+
+            <div class="timeline-item">
+
+                <div class="timeline-dot"></div>
+
+                <div class="education-card">
+
+                    <div class="education-icon">
+                        🏫
+                    </div>
+
+                    <span class="education-year">
+                        2018 - 2020
+                    </span>
+
+                    <h2>
+                        Matriculation
+                    </h2>
+
+                    <h3>
+                        Secondary Education
+                    </h3>
+
+                    <p>
+                        Completed secondary education while developing
+                        fundamental knowledge in science and technology.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- WEB DEVELOPMENT -->
+
+            <div class="timeline-item">
+
+                <div class="timeline-dot"></div>
+
+                <div class="education-card">
+
+                    <div class="education-icon">
+                        💻
+                    </div>
+
+                    <span class="education-year">
+                        2026
+                    </span>
+
+                    <h2>
+                        Web Development
+                    </h2>
+
+                    <h3>
+                        HTML • CSS • JavaScript
+                    </h3>
+
+                    <p>
+                        Learning and practicing modern web development
+                        by building responsive websites, interactive
+                        interfaces and creative projects.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- STATS -->
+
+        <div class="education-stats">
+
+            <div class="stat">
+
+                <h2 class="counter" data-target="6">
+                    0
+                </h2>
+
+                <p>
+                    Semesters Completed
+                </p>
+
+            </div>
+
+
+            <div class="stat">
+
+                <h2 class="counter" data-target="4">
+                    0
+                </h2>
+
+                <p>
+                    Education Milestones
+                </p>
+
+            </div>
+
+
+            <div class="stat">
+
+                <h2 class="counter" data-target="100">
+                    0
+                </h2>
+
+                <p>
+                    Learning %
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <a href="#" class="back-btn">
+            Explore My Skills →
+        </a>
+
+    </section>
+
+
+    <script>
+
+        /* MOBILE MENU */
+
+        const menuBtn =
+            document.getElementById("menuBtn");
+
+        const navLinks =
+            document.getElementById("navLinks");
+
+        menuBtn.addEventListener("click", () => {
+
+            navLinks.classList.toggle("show");
+
+        });
+
+
+        /* TIMELINE ANIMATION */
+
+        const timelineItems =
+            document.querySelectorAll(".timeline-item");
+
+        const observer =
+            new IntersectionObserver(
+                (entries) => {
+
+                    entries.forEach(entry => {
+
+                        if (entry.isIntersecting) {
+
+                            entry.target.classList.add("show");
+
+                        }
+
+                    });
+
+                },
+                {
+                    threshold: 0.2
+                }
+            );
+
+
+        timelineItems.forEach(item => {
+
+            observer.observe(item);
+
+        });
+
+
+        /* COUNTER */
+
+        const counters =
+            document.querySelectorAll(".counter");
+
+        counters.forEach(counter => {
+
+            const target =
+                Number(
+                    counter.getAttribute("data-target")
+                );
+
+            let current = 0;
+
+            const updateCounter = () => {
+
+                const increment =
+                    Math.ceil(target / 40);
+
+                if (current < target) {
+
+                    current += increment;
+
+                    if (current > target) {
+                        current = target;
+                    }
+
+                    counter.textContent = current;
+
+                    setTimeout(
+                        updateCounter,
+                        35
+                    );
+
+                }
+
+            };
+
+            updateCounter();
+
+        });
+
+
+        /* 3D CARD EFFECT */
+
+        const cards =
+            document.querySelectorAll(
+                ".education-card"
+            );
+
+        cards.forEach(card => {
+
+            card.addEventListener(
+                "mousemove",
+                (e) => {
+
+                    const rect =
+                        card.getBoundingClientRect();
+
+                    const x =
+                        e.clientX - rect.left;
+
+                    const y =
+                        e.clientY - rect.top;
+
+                    const centerX =
+                        rect.width / 2;
+
+                    const centerY =
+                        rect.height / 2;
+
+                    const rotateX =
+                        ((y - centerY) /
+                        centerY) * -4;
+
+                    const rotateY =
+                        ((x - centerX) /
+                        centerX) * 4;
+
+                    card.style.transform =
+                        `perspective(900px)
+                        rotateX(${rotateX}deg)
+                        rotateY(${rotateY}deg)
+                        translateY(-8px)`;
+
+                }
+            );
+
+
+            card.addEventListener("mouseleave",() => {
+
+                    card.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)";
+
+                }
+            );
+
+        });
+
+    </script>
+
+</body>
+</html>

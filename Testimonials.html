@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Testimonials | Anas Khan</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #050505;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* =========================
+           BACKGROUND GLOW
+        ========================= */
+
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        body::before {
+            background: #00f7ff;
+            left: -150px;
+            top: 15%;
+            opacity: .15;
+        }
+
+        body::after {
+            background: #8a2be2;
+            right: -150px;
+            bottom: 10%;
+            opacity: .18;
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .navbar {
+            width: 100%;
+            padding: 20px 8%;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            background: rgba(5, 5, 5, .8);
+            backdrop-filter: blur(15px);
+
+            border-bottom:
+                1px solid rgba(255, 255, 255, .1);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+
+            color: #00f7ff;
+
+            text-shadow:
+                0 0 15px #00f7ff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links .active {
+            color: #00f7ff;
+
+            text-shadow:
+                0 0 10px #00f7ff;
+        }
+
+        .menu-btn {
+            display: none;
+
+            color: #00f7ff;
+
+            font-size: 28px;
+
+            cursor: pointer;
+        }
+
+
+        /* =========================
+           SECTION
+        ========================= */
+
+        .testimonials-section {
+            min-height: 100vh;
+
+            padding:
+                80px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+
+            margin-bottom: 60px;
+        }
+
+        .section-title span {
+            color: #00f7ff;
+
+            font-size: 14px;
+
+            letter-spacing: 4px;
+
+            text-transform: uppercase;
+        }
+
+        .section-title h1 {
+            font-size:
+                clamp(42px, 6vw, 70px);
+
+            margin: 12px 0;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    white,
+                    #00f7ff
+                );
+
+            -webkit-background-clip: text;
+              background-clip: text;
+            -webkit-text-fill-color:
+                transparent;
+        }
+
+        .section-title p {
+            max-width: 650px;
+
+            margin: auto;
+
+            color: #999;
+
+            line-height: 1.7;
+        }
+
+
+        /* =========================
+           SLIDER
+        ========================= */
+
+        .testimonial-wrapper {
+            max-width: 1000px;
+
+            margin: auto;
+
+            position: relative;
+
+            overflow: hidden;
+
+            padding: 20px;
+        }
+
+        .testimonial-slider {
+            display: flex;
+
+            transition:
+                transform .6s ease;
+        }
+
+        .testimonial-card {
+            min-width: 100%;
+
+            padding: 45px;
+
+            border-radius: 30px;
+
+            background:
+                rgba(255,255,255,.05);
+
+            border:
+                1px solid
+                rgba(255,255,255,.12);
+
+            backdrop-filter: blur(18px);
+
+            text-align: center;
+
+            transform-style:
+                preserve-3d;
+
+            transition:
+                transform .3s,
+                border .3s,
+                box-shadow .3s;
+        }
+
+        .testimonial-card:hover {
+            border-color: #00f7ff;
+
+            box-shadow:
+                0 20px 60px
+                rgba(0,247,255,.15);
+        }
+
+
+        /* =========================
+           QUOTE
+        ========================= */
+
+        .quote {
+            font-size: 70px;
+
+            color: #00f7ff;
+
+            line-height: .7;
+
+            margin-bottom: 25px;
+
+            text-shadow:
+                0 0 15px #00f7ff;
+        }
+
+        .testimonial-text {
+            max-width: 700px;
+
+            margin: auto;
+
+            color: #aaa;
+
+            font-size: 16px;
+
+            line-height: 1.9;
+
+            font-style: italic;
+        }
+
+
+        /* =========================
+           PROFILE
+        ========================= */
+
+        .profile {
+            margin-top: 30px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            font-size: 30px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #00f7ff,
+                    #8a2be2
+                );
+
+            border:
+                3px solid
+                rgba(255,255,255,.2);
+
+            box-shadow:
+                0 0 25px
+                rgba(0,247,255,.35);
+
+            margin-bottom: 15px;
+        }
+
+        .profile h2 {
+            font-size: 21px;
+
+            margin-bottom: 6px;
+        }
+
+        .profile p {
+            color: #00f7ff;
+
+            font-size: 13px;
+        }
+
+
+        /* =========================
+           STARS
+        ========================= */
+
+        .stars {
+            margin-top: 15px;
+
+            color: #ffd700;
+
+            letter-spacing: 4px;
+
+            font-size: 17px;
+
+            text-shadow:
+                0 0 8px
+                rgba(255,215,0,.5);
+        }
+
+
+        /* =========================
+           SLIDER BUTTONS
+        ========================= */
+
+        .slider-btn {
+            position: absolute;
+
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            width: 48px;
+            height: 48px;
+
+            border-radius: 50%;
+
+            border:
+                1px solid #00f7ff;
+
+            background:
+                rgba(0,0,0,.7);
+
+            color: #00f7ff;
+
+            font-size: 25px;
+
+            cursor: pointer;
+
+            z-index: 10;
+
+            transition: .3s;
+        }
+
+        .slider-btn:hover {
+            background: #00f7ff;
+
+            color: #000;
+
+            box-shadow:
+                0 0 25px #00f7ff;
+        }
+
+        .prev {
+            left: 0;
+        }
+
+        .next {
+            right: 0;
+        }
+
+
+        /* =========================
+           DOTS
+        ========================= */
+
+        .dots {
+            display: flex;
+
+            justify-content: center;
+
+            gap: 10px;
+
+            margin-top: 30px;
+        }
+
+        .dot {
+            width: 11px;
+            height: 11px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(255,255,255,.2);
+
+            cursor: pointer;
+
+            transition: .3s;
+        }
+
+        .dot.active {
+            width: 30px;
+
+            border-radius: 20px;
+
+            background: #00f7ff;
+
+            box-shadow:
+                0 0 12px #00f7ff;
+        }
+
+
+        /* =========================
+           REVIEW STATS
+        ========================= */
+
+        .review-stats {
+            max-width: 900px;
+
+            margin:
+                70px auto 0;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 20px;
+        }
+
+        .review-stat {
+            padding: 28px;
+
+            text-align: center;
+
+            border-radius: 20px;
+
+            background:
+                rgba(255,255,255,.04);
+
+            border:
+                1px solid
+                rgba(255,255,255,.1);
+
+            transition: .3s;
+        }
+
+        .review-stat:hover {
+            transform:
+                translateY(-7px);
+
+            border-color:
+                #00f7ff;
+
+            box-shadow:
+                0 10px 30px
+                rgba(0,247,255,.1);
+        }
+
+        .review-stat h2 {
+            color: #00f7ff;
+
+            font-size: 35px;
+
+            margin-bottom: 8px;
+        }
+
+        .review-stat p {
+            color: #999;
+
+            font-size: 13px;
+        }
+
+
+        /* =========================
+           CTA
+        ========================= */
+
+        .testimonial-cta {
+            max-width: 850px;
+
+            margin:
+                70px auto 0;
+
+            padding: 45px 25px;
+
+            text-align: center;
+
+            border-radius: 25px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(0,247,255,.07),
+                    rgba(138,43,226,.08)
+                );
+
+            border:
+                1px solid
+                rgba(0,247,255,.2);
+        }
+
+        .testimonial-cta h2 {
+            font-size: 30px;
+
+            margin-bottom: 12px;
+        }
+
+        .testimonial-cta p {
+            color: #999;
+
+            margin-bottom: 25px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+
+            padding: 13px 28px;
+
+            border-radius: 30px;
+
+            background: #00f7ff;
+
+            color: #000;
+
+            text-decoration: none;
+
+            font-weight: bold;
+
+            transition: .3s;
+        }
+
+        .cta-btn:hover {
+            transform:
+                translateY(-4px);
+
+            box-shadow:
+                0 0 25px #00f7ff;
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 700px) {
+
+            .navbar {
+                padding: 18px 5%;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+
+                position: absolute;
+
+                top: 70px;
+                left: 0;
+
+                width: 100%;
+
+                padding: 25px;
+
+                flex-direction: column;
+
+                align-items: center;
+
+                background:
+                    rgba(5,5,5,.97);
+
+                border-bottom:
+                    1px solid
+                    rgba(255,255,255,.1);
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .testimonials-section {
+                padding:
+                    60px 5%;
+            }
+
+            .testimonial-card {
+                padding: 35px 25px;
+            }
+
+            .testimonial-text {
+                font-size: 14px;
+            }
+
+            .slider-btn {
+                width: 40px;
+                height: 40px;
+
+                font-size: 20px;
+            }
+
+            .review-stats {
+                grid-template-columns:
+                    1fr;
+            }
+
+        }
+
+
+        @media (max-width: 450px) {
+
+            .testimonial-wrapper {
+                padding: 10px;
+            }
+
+            .testimonial-card {
+                padding: 30px 20px;
+            }
+
+            .quote {
+                font-size: 55px;
+            }
+
+            .slider-btn {
+                width: 35px;
+                height: 35px;
+            }
+
+            .prev {
+                left: -2px;
+            }
+
+            .next {
+                right: -2px;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         NAVBAR
+    ========================= -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            ANAS.
+        </div>
+
+        <ul class="nav-links" id="navLinks">
+
+            <li>
+                <a href="index.html">Home</a>
+            </li>
+
+            <li>
+                <a href="About.html">About</a>
+            </li>
+
+            <li>
+                <a href="skill.html">Skills</a>
+            </li>
+
+            <li>
+                <a href="Projects.html">Projects</a>
+            </li>
+
+            <li>
+                <a href="Education.html">Education</a>
+            </li>
+
+            <li>
+                <a href="Services.html">Services</a>
+            </li>
+
+            <li>
+                <a href="Achievements.html">Achievements</a>
+            </li>
+
+            <li>
+                <a href="Experience.html">Experience</a>
+            </li>
+
+            <li>
+                <a href="#" class="active">
+                    Testimonials
+                </a>
+            </li>
+
+            <li>
+                <a href="#">Contact</a>
+            </li>
+
+        </ul>
+
+        <div class="menu-btn" id="menuBtn">
+            ☰
+        </div>
+
+    </nav>
+
+
+    <!-- =========================
+         TESTIMONIAL SECTION
+    ========================= -->
+
+    <section class="testimonials-section">
+
+
+        <div class="section-title">
+
+            <span>
+                Client Feedback
+            </span>
+
+            <h1>
+                Testimonials
+            </h1>
+
+            <p>
+                What teachers, teammates and people I have
+                worked with say about my learning, creativity
+                and dedication.
+            </p>
+
+        </div>
+
+
+        <!-- SLIDER -->
+
+        <div class="testimonial-wrapper">
+
+            <button
+                class="slider-btn prev"
+                id="prevBtn">
+                ‹
+            </button>
+
+
+            <div
+                class="testimonial-slider"
+                id="testimonialSlider">
+
+
+                <!-- TESTIMONIAL 1 -->
+
+                <div class="testimonial-card">
+
+                    <div class="quote">
+                        “
+                    </div>
+
+                    <p class="testimonial-text">
+                        Anas is a dedicated learner who continues
+                        to improve his web development skills.
+                        His interest in modern website design
+                        and frontend development is impressive.
+                    </p>
+
+                    <div class="profile">
+
+                        <div class="profile-avatar">
+                            👨‍🏫
+                        </div>
+
+                        <h2>
+                            Sir Tatheer
+                        </h2>
+
+                        <p>
+                            Web Development Instructor
+                        </p>
+
+                        <div class="stars">
+                            ★★★★★
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TESTIMONIAL 2 -->
+
+                <div class="testimonial-card">
+
+                    <div class="quote">
+                        “
+                    </div>
+
+                    <p class="testimonial-text">
+                        Anas has shown strong commitment to
+                        learning and contributing to team
+                        activities. His creativity and media
+                        skills are valuable.
+                    </p>
+
+                    <div class="profile">
+
+                        <div class="profile-avatar">
+                            🚀
+                        </div>
+
+                        <h2>
+                            Team Member
+                        </h2>
+
+                        <p>
+                            Software Synergy Club
+                        </p>
+
+                        <div class="stars">
+                            ★★★★★
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TESTIMONIAL 3 -->
+
+                <div class="testimonial-card">
+
+                    <div class="quote">
+                        “
+                    </div>
+
+                    <p class="testimonial-text">
+                        His ability to learn new technologies
+                        and turn ideas into practical projects
+                        makes his development journey exciting
+                        to watch.
+                    </p>
+
+                    <div class="profile">
+
+                        <div class="profile-avatar">
+                            💻
+                        </div>
+
+                        <h2>
+                            Project Feedback
+                        </h2>
+
+                        <p>
+                            Web Development
+                        </p>
+
+                        <div class="stars">
+                            ★★★★★
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TESTIMONIAL 4 -->
+
+                <div class="testimonial-card">
+
+                    <div class="quote">
+                        “
+                    </div>
+
+                    <p class="testimonial-text">
+                        Anas brings creativity to both technical
+                        and media projects. His willingness to
+                        practice and improve is one of his
+                        strongest qualities.
+                    </p>
+
+                    <div class="profile">
+
+                        <div class="profile-avatar">
+                            🎥
+                        </div>
+
+                        <h2>
+                            Club Team
+                        </h2>
+
+                        <p>
+                            Media & Events
+                        </p>
+
+                        <div class="stars">
+                            ★★★★★
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <button
+                class="slider-btn next"
+                id="nextBtn">
+                ›
+            </button>
+
+        </div>
+
+
+        <!-- DOTS -->
+
+        <div class="dots" id="dots">
+
+            <span
+                class="dot active"
+                data-slide="0">
+            </span>
+
+            <span
+                class="dot"
+                data-slide="1">
+            </span>
+
+            <span
+                class="dot"
+                data-slide="2">
+            </span>
+
+            <span
+                class="dot"
+                data-slide="3">
+            </span>
+
+        </div>
+
+
+        <!-- =========================
+             STATS
+        ========================= -->
+
+        <div class="review-stats">
+
+            <div class="review-stat">
+
+                <h2>
+                    5.0
+                </h2>
+
+                <p>
+                    Average Rating
+                </p>
+
+            </div>
+
+
+            <div class="review-stat">
+
+                <h2>
+                    10+
+                </h2>
+
+                <p>
+                    Projects
+                </p>
+
+            </div>
+
+
+            <div class="review-stat">
+
+                <h2>
+                    100%
+                </h2>
+
+                <p>
+                    Dedication
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- CTA -->
+
+        <div class="testimonial-cta">
+
+            <h2>
+                Want to Work With Me?
+            </h2>
+
+            <p>
+                Let's create something modern,
+                creative and meaningful together.
+            </p>
+
+            <a
+                href="#"
+                class="cta-btn">
+                Contact Me →
+            </a>
+
+        </div>
+
+
+    </section>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================= -->
+
+    <script>
+
+
+        /* =========================
+           MOBILE MENU
+        ========================= */
+
+        const menuBtn =
+            document.getElementById(
+                "menuBtn"
+            );
+
+        const navLinks =
+            document.getElementById(
+                "navLinks"
+            );
+
+        menuBtn.addEventListener(
+            "click",
+            () => {
+
+                navLinks.classList.toggle(
+                    "show"
+                );
+
+            }
+        );
+
+
+        /* =========================
+           SLIDER
+        ========================= */
+
+        const slider =
+            document.getElementById(
+                "testimonialSlider"
+            );
+
+        const cards =
+            document.querySelectorAll(
+                ".testimonial-card"
+            );
+
+        const dots =
+            document.querySelectorAll(
+                ".dot"
+            );
+
+        const prevBtn =
+            document.getElementById(
+                "prevBtn"
+            );
+
+        const nextBtn =
+            document.getElementById(
+                "nextBtn"
+            );
+
+
+        let currentSlide = 0;
+
+
+        function showSlide(index) {
+
+            if (index < 0) {
+
+                currentSlide =
+                    cards.length - 1;
+
+            }
+            else if (
+                index >= cards.length
+            ) {
+
+                currentSlide = 0;
+
+            }
+            else {
+
+                currentSlide = index;
+
+            }
+
+
+            slider.style.transform =
+                `translateX(-${currentSlide * 100}%)`;
+
+
+            dots.forEach(
+                (dot, i) => {
+
+                    dot.classList.toggle(
+                        "active",
+                        i === currentSlide
+                    );
+
+                }
+            );
+
+        }
+
+
+        /* NEXT */
+
+        nextBtn.addEventListener(
+            "click",
+            () => {
+
+                showSlide(
+                    currentSlide + 1
+                );
+
+            }
+        );
+
+
+        /* PREVIOUS */
+
+        prevBtn.addEventListener(
+            "click",
+            () => {
+
+                showSlide(
+                    currentSlide - 1
+                );
+
+            }
+        );
+
+
+        /* DOT CLICK */
+
+        dots.forEach(
+            (dot) => {
+
+                dot.addEventListener(
+                    "click",
+                    () => {
+
+                        const index =
+                            Number(
+                                dot.dataset.slide
+                            );
+
+                        showSlide(index);
+
+                    }
+                );
+
+            }
+        );
+
+
+        /* =========================
+           AUTO SLIDE
+        ========================= */
+
+        let autoSlide =
+            setInterval(
+                () => {
+
+                    showSlide(
+                        currentSlide + 1
+                    );
+
+                },
+                5000
+            );
+
+
+        /* RESET AUTO SLIDE */
+
+        function resetAutoSlide() {
+
+            clearInterval(autoSlide);
+
+            autoSlide =
+                setInterval(
+                    () => {
+
+                        showSlide(
+                            currentSlide + 1
+                        );
+
+                    },
+                    5000
+                );
+
+        }
+
+
+        nextBtn.addEventListener(
+            "click",
+            resetAutoSlide
+        );
+
+        prevBtn.addEventListener(
+            "click",
+            resetAutoSlide
+        );
+
+        dots.forEach(
+            dot => {
+
+                dot.addEventListener(
+                    "click",
+                    resetAutoSlide
+                );
+
+            }
+        );
+
+
+        /* =========================
+           3D CARD EFFECT
+        ========================= */
+
+        cards.forEach(
+            card => {
+
+                card.addEventListener(
+                    "mousemove",
+                    (e) => {
+
+                        const rect =
+                            card.getBoundingClientRect();
+
+                        const x =
+                            e.clientX -
+                            rect.left;
+
+                        const y =
+                            e.clientY -
+                            rect.top;
+
+                        const centerX =
+                            rect.width / 2;
+
+                        const centerY =
+                            rect.height / 2;
+
+                        const rotateX =
+                            ((y - centerY) /
+                            centerY) * -3;
+
+                        const rotateY =
+                            ((x - centerX) /
+                            centerX) * 3;
+
+
+                        card.style.transform =
+                            `perspective(1000px)
+                             rotateX(${rotateX}deg)
+                             rotateY(${rotateY}deg)`;
+
+                    }
+                );
+
+
+                card.addEventListener(
+                    "mouseleave",
+                    () => {
+
+                        card.style.transform =
+                            "perspective(1000px) rotateX(0deg) rotateY(0deg)";
+
+                    }
+                );
+
+            }
+        );
+
+
+        /* =========================
+           TOUCH SWIPE
+        ========================= */
+
+        let startX = 0;
+
+        slider.addEventListener(
+            "touchstart",
+            (e) => {
+
+                startX =
+                    e.touches[0].clientX;
+
+            }
+        );
+
+
+        slider.addEventListener(
+            "touchend",
+            (e) => {
+
+                const endX =
+                    e.changedTouches[0].clientX;
+
+                const difference =
+                    startX - endX;
+
+
+                if (
+                    Math.abs(difference) > 50
+                ) {
+
+                    if (difference > 0) {
+
+                        showSlide(
+                            currentSlide + 1
+                        );
+
+                    }
+                    else {
+
+                        showSlide(
+                            currentSlide - 1
+                        );
+
+                    }
+
+                    resetAutoSlide();
+
+                }
+
+            }
+        );
+
+
+    </script>
+
+</body>
+</html>

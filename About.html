@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About | Anas Khan</title>
+
+<style>
+
+/* =========================
+   RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    min-height:100vh;
+    background:#050505;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* =========================
+   BACKGROUND GLOW
+========================= */
+
+body::before,
+body::after{
+    content:"";
+    position:fixed;
+    width:350px;
+    height:350px;
+    border-radius:50%;
+    filter:blur(120px);
+    z-index:-1;
+    pointer-events:none;
+}
+
+body::before{
+    background:#00f7ff;
+    left:-150px;
+    top:15%;
+    opacity:.15;
+}
+
+body::after{
+    background:#8a2be2;
+    right:-150px;
+    bottom:10%;
+    opacity:.18;
+}
+
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar{
+    width:100%;
+    padding:20px 8%;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    position:sticky;
+    top:0;
+    z-index:1000;
+
+    background:rgba(5,5,5,.82);
+    backdrop-filter:blur(15px);
+
+    border-bottom:1px solid rgba(255,255,255,.1);
+}
+
+.logo{
+    font-size:25px;
+    font-weight:bold;
+    color:#00f7ff;
+
+    text-shadow:0 0 15px #00f7ff;
+}
+
+.nav-links{
+    display:flex;
+    gap:27px;
+    list-style:none;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    transition:.3s;
+}
+
+.nav-links a:hover,
+.nav-links .active{
+    color:#00f7ff;
+    text-shadow:0 0 10px #00f7ff;
+}
+
+.menu-btn{
+    display:none;
+    font-size:28px;
+    color:#00f7ff;
+    cursor:pointer;
+}
+
+
+/* =========================
+   ABOUT SECTION
+========================= */
+
+.about-section{
+    min-height:100vh;
+    padding:90px 8%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:65px;
+}
+
+.section-title span{
+    color:#00f7ff;
+    font-size:14px;
+    letter-spacing:4px;
+    text-transform:uppercase;
+}
+
+.section-title h1{
+    font-size:clamp(45px,6vw,75px);
+    margin:12px 0;
+
+    background:linear-gradient(
+        90deg,
+        white,
+        #00f7ff
+    );
+
+    -webkit-background-clip:text;
+    background-clip: text;
+    -webkit-text-fill-color:transparent;
+}
+
+.section-title p{
+    max-width:650px;
+    margin:auto;
+    color:#999;
+    line-height:1.8;
+}
+
+
+/* =========================
+   MAIN ABOUT
+========================= */
+
+.about-container{
+    max-width:1150px;
+    margin:auto;
+
+    display:grid;
+    grid-template-columns: .85fr 1.15fr;
+    gap:50px;
+
+    align-items:center;
+}
+
+
+/* =========================
+   PROFILE CARD
+========================= */
+
+.profile-area{
+    display:flex;
+    justify-content:center;
+}
+
+.profile-card{
+    width:330px;
+    min-height:430px;
+
+    padding:30px;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+
+    text-align:center;
+
+    border-radius:30px;
+
+    background:rgba(255,255,255,.04);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    backdrop-filter:blur(20px);
+
+    transform-style:preserve-3d;
+
+    transition:.4s;
+
+    box-shadow:
+        0 20px 70px rgba(0,247,255,.08);
+}
+
+.profile-card:hover{
+    border-color:#00f7ff;
+
+    box-shadow:
+        0 20px 80px rgba(0,247,255,.18);
+}
+
+
+/* PROFILE IMAGE */
+
+.profile-image{
+    width:170px;
+    height:170px;
+
+    border-radius:50%;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:70px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #00f7ff,
+            #8a2be2
+        );
+
+    border:5px solid rgba(255,255,255,.15);
+
+    box-shadow:
+        0 0 35px rgba(0,247,255,.35);
+
+    margin-bottom:25px;
+
+    transform:translateZ(40px);
+}
+
+.profile-card h2{
+    font-size:27px;
+    margin-bottom:8px;
+}
+
+.profile-card h3{
+    color:#00f7ff;
+    font-size:15px;
+    margin-bottom:18px;
+}
+
+.profile-card p{
+    color:#999;
+    font-size:13px;
+    line-height:1.7;
+}
+
+
+/* =========================
+   ABOUT CONTENT
+========================= */
+
+.about-content h2{
+    font-size:38px;
+    margin-bottom:20px;
+}
+
+.about-content h2 span{
+    color:#00f7ff;
+}
+
+.about-content > p{
+    color:#999;
+    line-height:1.9;
+    margin-bottom:20px;
+}
+
+
+/* =========================
+   INFO BOXES
+========================= */
+
+.info-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+
+    margin-top:30px;
+}
+
+.info-box{
+    padding:20px;
+
+    border-radius:18px;
+
+    background:rgba(255,255,255,.04);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    transition:.3s;
+}
+
+.info-box:hover{
+    transform:translateY(-6px);
+
+    border-color:#00f7ff;
+
+    box-shadow:
+        0 10px 30px rgba(0,247,255,.1);
+}
+
+.info-box span{
+    color:#00f7ff;
+    font-size:13px;
+}
+
+.info-box h3{
+    margin-top:8px;
+    font-size:16px;
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+.about-buttons{
+    display:flex;
+    gap:15px;
+    margin-top:30px;
+}
+
+.btn{
+    display:inline-block;
+
+    padding:13px 25px;
+
+    border-radius:30px;
+
+    text-decoration:none;
+
+    font-weight:bold;
+
+    transition:.3s;
+}
+
+.primary-btn{
+    background:#00f7ff;
+    color:#000;
+}
+
+.primary-btn:hover{
+    transform:translateY(-4px);
+
+    box-shadow:
+        0 0 25px #00f7ff;
+}
+
+.secondary-btn{
+    color:#00f7ff;
+
+    border:1px solid #00f7ff;
+}
+
+.secondary-btn:hover{
+    background:#00f7ff;
+    color:#000;
+
+    transform:translateY(-4px);
+
+    box-shadow:
+        0 0 25px #00f7ff;
+}
+
+
+/* =========================
+   VALUES
+========================= */
+
+.values-section{
+    max-width:1150px;
+    margin:90px auto 0;
+}
+
+.values-title{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.values-title h2{
+    font-size:35px;
+}
+
+.values-title span{
+    color:#00f7ff;
+}
+
+.values-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.value-card{
+    padding:30px;
+
+    text-align:center;
+
+    border-radius:22px;
+
+    background:rgba(255,255,255,.04);
+
+    border:1px solid rgba(255,255,255,.1);
+
+    transition:.4s;
+}
+
+.value-card:hover{
+    transform:
+        translateY(-10px)
+        rotateX(3deg);
+
+    border-color:#00f7ff;
+
+    box-shadow:
+        0 20px 40px rgba(0,247,255,.1);
+}
+
+.value-icon{
+    font-size:40px;
+    margin-bottom:18px;
+}
+
+.value-card h3{
+    color:#00f7ff;
+    margin-bottom:12px;
+}
+
+.value-card p{
+    color:#999;
+    font-size:14px;
+    line-height:1.7;
+}
+
+
+/* =========================
+   COUNTERS
+========================= */
+
+.counter-section{
+    max-width:1000px;
+    margin:70px auto 0;
+
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.counter-card{
+    padding:25px;
+    text-align:center;
+
+    border-radius:20px;
+
+    background:rgba(255,255,255,.035);
+
+    border:1px solid rgba(255,255,255,.08);
+}
+
+.counter-card h2{
+    color:#00f7ff;
+    font-size:38px;
+}
+
+.counter-card p{
+    color:#888;
+    font-size:13px;
+    margin-top:7px;
+}
+
+
+/* =========================
+   CTA
+========================= */
+
+.about-cta{
+    max-width:900px;
+
+    margin:70px auto 0;
+
+    padding:40px 25px;
+
+    text-align:center;
+
+    border-radius:25px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(0,247,255,.06),
+            rgba(138,43,226,.08)
+        );
+
+    border:1px solid rgba(0,247,255,.15);
+}
+
+.about-cta h2{
+    font-size:30px;
+    margin-bottom:12px;
+}
+
+.about-cta p{
+    color:#999;
+    line-height:1.7;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:950px){
+
+    .about-container{
+        grid-template-columns:1fr;
+    }
+
+    .profile-area{
+        margin-bottom:20px;
+    }
+
+    .about-content{
+        text-align:center;
+    }
+
+    .about-content > p{
+        max-width:750px;
+        margin:0 auto 20px;
+    }
+
+    .about-buttons{
+        justify-content:center;
+    }
+
+}
+
+
+@media(max-width:700px){
+
+    .navbar{
+        padding:18px 5%;
+    }
+
+    .menu-btn{
+        display:block;
+    }
+
+    .nav-links{
+        display:none;
+
+        position:absolute;
+
+        top:70px;
+        left:0;
+
+        width:100%;
+
+        padding:25px;
+
+        flex-direction:column;
+
+        align-items:center;
+
+        background:rgba(5,5,5,.97);
+
+        border-bottom:
+            1px solid
+            rgba(255,255,255,.1);
+    }
+
+    .nav-links.show{
+        display:flex;
+    }
+
+    .about-section{
+        padding:60px 5%;
+    }
+
+    .profile-card{
+        width:100%;
+        max-width:330px;
+    }
+
+    .info-grid{
+        grid-template-columns:1fr;
+    }
+
+    .values-grid{
+        grid-template-columns:1fr;
+    }
+
+    .counter-section{
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+}
+
+
+@media(max-width:450px){
+
+    .about-content h2{
+        font-size:29px;
+    }
+
+    .profile-card{
+        min-height:400px;
+    }
+
+    .profile-image{
+        width:140px;
+        height:140px;
+        font-size:55px;
+    }
+
+    .about-buttons{
+        flex-direction:column;
+    }
+
+    .btn{
+        text-align:center;
+    }
+
+    .counter-section{
+        grid-template-columns:1fr;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        ANAS.
+    </div>
+
+    <ul class="nav-links" id="navLinks">
+
+        <li>
+            <a href="index.html">Home</a>
+        </li>
+
+        <li>
+            <a href="About.html" class="active">About</a>
+        </li>
+
+        <li>
+            <a href="skill.html">Skills</a>
+        </li>
+
+        <li>
+            <a href="Projects.html">Projects</a>
+        </li>
+
+        <li>
+            <a href="Education.html">Education</a>
+        </li>
+
+        <li>
+            <a href="Services.html">Services</a>
+        </li>
+
+        <li>
+            <a href="Achievements.html">Achievements</a>
+        </li>
+
+        <li>
+            <a href="Experience.html">Experience</a>
+        </li>
+
+        <li>
+            <a href="Testimonials.html">Testimonials</a>
+        </li>
+
+        <li>
+            <a href="Contact.html">Contact</a>
+        </li>
+
+    </ul>
+
+    <div class="menu-btn" id="menuBtn">
+        ☰
+    </div>
+
+</nav>
+
+
+<!-- =========================
+     ABOUT
+========================= -->
+
+<section class="about-section">
+
+
+    <div class="section-title">
+
+        <span>
+            Discover My Story
+        </span>
+
+        <h1>
+            About Me
+        </h1>
+
+        <p>
+            A passionate Software Engineering student and
+            aspiring web developer focused on creating modern,
+            responsive and creative digital experiences.
+        </p>
+
+    </div>
+
+
+    <div class="about-container">
+
+
+        <!-- PROFILE -->
+
+        <div class="profile-area">
+
+            <div class="profile-card" id="profileCard">
+
+                <div class="profile-image">
+                    👨‍💻
+                </div>
+
+                <h2>
+                    Anas Khan
+                </h2>
+
+                <h3>
+                    Web Developer
+                </h3>
+
+                <p>
+                    Software Engineering student who loves
+                    frontend development, modern UI/UX and
+                    building creative websites.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- CONTENT -->
+
+        <div class="about-content">
+
+            <h2>
+                Hi, I'm <span>Anas</span>
+            </h2>
+
+            <p>
+                I am a Software Engineering student with a strong
+                interest in web development. I enjoy transforming
+                ideas into modern and interactive websites using
+                HTML, CSS and JavaScript.
+            </p>
+
+            <p>
+                My goal is to become a skilled developer who can
+                create professional digital experiences while
+                continuously learning new technologies and
+                improving my development skills.
+            </p>
+
+
+            <!-- INFO -->
+
+            <div class="info-grid">
+
+                <div class="info-box">
+
+                    <span>
+                        EDUCATION
+                    </span>
+
+                    <h3>
+                        Software Engineering
+                    </h3>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <span>
+                        SPECIALIZATION
+                    </span>
+
+                    <h3>
+                        Web Development
+                    </h3>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <span>
+                        TECHNOLOGIES
+                    </span>
+
+                    <h3>
+                        HTML • CSS • JavaScript
+                    </h3>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <span>
+                        INTEREST
+                    </span>
+
+                    <h3>
+                        Creative UI / UX
+                    </h3>
+
+                </div>
+
+            </div>
+
+
+            <!-- BUTTONS -->
+
+            <div class="about-buttons">
+
+                <a href="#" class="btn primary-btn">
+                    My Projects →
+                </a>
+
+                <a href="#" class="btn secondary-btn">
+                    Contact Me
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         VALUES
+    ========================= -->
+
+    <div class="values-section">
+
+        <div class="values-title">
+
+            <h2>
+                What <span>Drives Me</span>
+            </h2>
+
+        </div>
+
+
+        <div class="values-grid">
+
+
+            <div class="value-card">
+
+                <div class="value-icon">
+                    💡
+                </div>
+
+                <h3>
+                    Creativity
+                </h3>
+
+                <p>
+                    I love creating unique ideas and turning
+                    them into attractive digital experiences.
+                </p>
+
+            </div>
+
+
+            <div class="value-card">
+
+                <div class="value-icon">
+                    🚀
+                </div>
+
+                <h3>
+                    Learning
+                </h3>
+
+                <p>
+                    I continuously practice and learn new
+                    technologies to improve my development skills.
+                </p>
+
+            </div>
+
+
+            <div class="value-card">
+
+                <div class="value-icon">
+                    🎯
+                </div>
+
+                <h3>
+                    Dedication
+                </h3>
+
+                <p>
+                    I believe consistent practice and hard work
+                    are the keys to becoming a better developer.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         COUNTERS
+    ========================= -->
+
+    <div class="counter-section">
+
+
+        <div class="counter-card">
+
+            <h2
+                class="counter"
+                data-target="10">
+                0
+            </h2>
+
+            <p>
+                Projects
+            </p>
+
+        </div>
+
+
+        <div class="counter-card">
+
+            <h2
+                class="counter"
+                data-target="6">
+                0
+            </h2>
+
+            <p>
+                Semesters Completed
+            </p>
+
+        </div>
+
+
+        <div class="counter-card">
+
+            <h2
+                class="counter"
+                data-target="4">
+                0
+            </h2>
+
+            <p>
+                Core Technologies
+            </p>
+
+        </div>
+
+
+        <div class="counter-card">
+
+            <h2
+                class="counter"
+                data-target="100">
+                0
+            </h2>
+
+            <p>
+                Dedication %
+            </p>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- =========================
+         CTA
+    ========================= -->
+
+    <div class="about-cta">
+
+        <h2>
+            Ready to Build Something Amazing?
+        </h2>
+
+        <p>
+            Let's combine creativity, technology and
+            modern design to create something meaningful.
+        </p>
+
+    </div>
+
+
+</section>
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+/* =========================
+   MOBILE MENU
+========================= */
+
+const menuBtn =
+    document.getElementById("menuBtn");
+
+const navLinks =
+    document.getElementById("navLinks");
+
+menuBtn.addEventListener(
+    "click",
+    () => {
+
+        navLinks.classList.toggle("show");
+
+    }
+);
+
+
+/* =========================
+   3D PROFILE CARD
+========================= */
+
+const profileCard =
+    document.getElementById("profileCard");
+
+profileCard.addEventListener(
+    "mousemove",
+    (e) => {
+
+        if(window.innerWidth < 700)
+            return;
+
+        const rect =
+            profileCard.getBoundingClientRect();
+
+        const x =
+            e.clientX - rect.left;
+
+        const y =
+            e.clientY - rect.top;
+
+        const centerX =
+            rect.width / 2;
+
+        const centerY =
+            rect.height / 2;
+
+        const rotateX =
+            ((y - centerY) / centerY) * -5;
+
+        const rotateY =
+            ((x - centerX) / centerX) * 5;
+
+        profileCard.style.transform =
+            `perspective(1000px)
+             rotateX(${rotateX}deg)
+             rotateY(${rotateY}deg)
+             translateY(-8px)`;
+
+    }
+);
+
+
+profileCard.addEventListener(
+    "mouseleave",
+    () => {
+
+        profileCard.style.transform =
+            "perspective(1000px) rotateX(0deg) rotateY(0deg)";
+
+    }
+);
+
+
+/* =========================
+   COUNTER ANIMATION
+========================= */
+
+const counters =
+    document.querySelectorAll(".counter");
+
+let counterStarted = false;
+
+
+function startCounters(){
+
+    if(counterStarted)
+        return;
+
+    counterStarted = true;
+
+    counters.forEach(
+        counter => {
+
+            const target =
+                Number(
+                    counter.dataset.target
+                );
+
+            let current = 0;
+
+            const increment =
+                Math.max(
+                    1,
+                    Math.ceil(target / 50)
+                );
+
+            const updateCounter =
+                setInterval(
+                    () => {
+
+                        current += increment;
+
+                        if(current >= target){
+
+                            counter.textContent =
+                                target;
+
+                            clearInterval(
+                                updateCounter
+                            );
+
+                        }
+                        else{
+
+                            counter.textContent =
+                                current;
+
+                        }
+
+                    },
+                    35
+                );
+
+        }
+    );
+
+}
+
+
+/* =========================
+   START COUNTERS ON SCROLL
+========================= */
+
+window.addEventListener(
+    "scroll",
+    () => {
+
+        const section =
+            document.querySelector(
+                ".counter-section"
+            );
+
+        const position =
+            section.getBoundingClientRect();
+
+        if(
+            position.top <
+            window.innerHeight
+        ){
+
+            startCounters();
+
+        }
+
+    }
+);
+
+
+/* =========================
+   START IF ALREADY VISIBLE
+========================= */
+
+window.addEventListener(
+    "load",
+    () => {
+
+        const section =
+            document.querySelector(
+                ".counter-section"
+            );
+
+        const position =
+            section.getBoundingClientRect();
+
+        if(
+            position.top <
+            window.innerHeight
+        ){
+
+            startCounters();
+
+        }
+
+    }
+);
+
+</script>
+
+</body>
+</html>

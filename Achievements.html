@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Achievements | Anas Khan</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #050505;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Background Glow */
+
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            width: 330px;
+            height: 330px;
+            border-radius: 50%;
+            filter: blur(110px);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        body::before {
+            background: #00f7ff;
+            left: -130px;
+            top: 15%;
+            opacity: .15;
+        }
+
+        body::after {
+            background: #8a2be2;
+            right: -130px;
+            bottom: 10%;
+            opacity: .18;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            width: 100%;
+            padding: 20px 8%;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            background: rgba(5,5,5,.78);
+            backdrop-filter: blur(15px);
+
+            border-bottom: 1px solid rgba(255,255,255,.1);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #00f7ff;
+            text-shadow: 0 0 15px #00f7ff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links .active {
+            color: #00f7ff;
+            text-shadow: 0 0 10px #00f7ff;
+        }
+
+        .menu-btn {
+            display: none;
+            color: #00f7ff;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        /* SECTION */
+
+        .achievements-section {
+            padding: 80px 8%;
+            min-height: 100vh;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title span {
+            color: #00f7ff;
+            font-size: 14px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .section-title h1 {
+            font-size: clamp(42px, 6vw, 70px);
+            margin: 12px 0;
+
+            background: linear-gradient(
+                90deg,
+                #fff,
+                #00f7ff
+            );
+
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-title p {
+            max-width: 650px;
+            margin: auto;
+            color: #999;
+            line-height: 1.7;
+        }
+
+        /* ACHIEVEMENT GRID */
+
+        .achievements-container {
+            max-width: 1200px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 25px;
+        }
+
+        /* CARD */
+
+        .achievement-card {
+            position: relative;
+
+            padding: 32px;
+
+            min-height: 360px;
+
+            border-radius: 24px;
+
+            background: rgba(255,255,255,.05);
+
+            border: 1px solid rgba(255,255,255,.12);
+
+            backdrop-filter: blur(15px);
+
+            overflow: hidden;
+
+            transform-style: preserve-3d;
+
+            transition:
+                transform .25s,
+                border .3s,
+                box-shadow .3s;
+        }
+
+        .achievement-card::before {
+            content: "";
+
+            position: absolute;
+
+            width: 160px;
+            height: 160px;
+
+            border-radius: 50%;
+
+            background: #00f7ff;
+
+            filter: blur(85px);
+
+            opacity: 0;
+
+            right: -80px;
+            top: -80px;
+
+            transition: .4s;
+        }
+
+        .achievement-card:hover::before {
+            opacity: .22;
+        }
+
+        .achievement-card:hover {
+            border-color: #00f7ff;
+
+            box-shadow:
+                0 20px 55px rgba(0,247,255,.15);
+        }
+
+        /* NUMBER */
+
+        .achievement-number {
+            position: absolute;
+
+            right: 18px;
+            top: 12px;
+
+            font-size: 55px;
+            font-weight: bold;
+
+            color: rgba(255,255,255,.04);
+        }
+
+        /* ICON */
+
+        .achievement-icon {
+            width: 70px;
+            height: 70px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 20px;
+
+            background: rgba(0,247,255,.08);
+
+            border: 1px solid rgba(0,247,255,.25);
+
+            font-size: 31px;
+
+            margin-bottom: 23px;
+
+            box-shadow:
+                inset 0 0 25px rgba(0,247,255,.05);
+        }
+
+        .achievement-year {
+            display: inline-block;
+
+            padding: 6px 13px;
+
+            border-radius: 20px;
+
+            color: #00f7ff;
+
+            background: rgba(0,247,255,.06);
+
+            border: 1px solid rgba(0,247,255,.18);
+
+            font-size: 12px;
+
+            margin-bottom: 15px;
+        }
+
+        .achievement-card h2 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .achievement-card h3 {
+            color: #00f7ff;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .achievement-card p {
+            color: #999;
+            line-height: 1.7;
+            font-size: 14px;
+            margin-bottom: 22px;
+        }
+
+        /* BUTTON */
+
+        .details-btn {
+            padding: 10px 18px;
+
+            border-radius: 25px;
+
+            border: 1px solid #00f7ff;
+
+            background: transparent;
+
+            color: #00f7ff;
+
+            cursor: pointer;
+
+            transition: .3s;
+        }
+
+        .details-btn:hover {
+            background: #00f7ff;
+            color: #000;
+
+            box-shadow: 0 0 20px #00f7ff;
+        }
+
+        /* STATS */
+
+        .achievement-stats {
+            max-width: 950px;
+            margin: 70px auto 0;
+
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+
+            gap: 20px;
+        }
+
+        .stat {
+            padding: 25px;
+
+            text-align: center;
+
+            border-radius: 20px;
+
+            background: rgba(255,255,255,.04);
+
+            border: 1px solid rgba(255,255,255,.1);
+
+            transition: .3s;
+        }
+
+        .stat:hover {
+            transform: translateY(-7px);
+            border-color: #00f7ff;
+        }
+
+        .stat h2 {
+            color: #00f7ff;
+            font-size: 35px;
+        }
+
+        .stat p {
+            color: #999;
+            margin-top: 8px;
+            font-size: 13px;
+        }
+
+        /* TIMELINE */
+
+        .journey {
+            max-width: 950px;
+            margin: 80px auto 0;
+        }
+
+        .journey-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .journey-title h2 {
+            font-size: 32px;
+        }
+
+        .journey-title span {
+            color: #00f7ff;
+        }
+
+        .timeline {
+            position: relative;
+        }
+
+        .timeline::before {
+            content: "";
+
+            position: absolute;
+
+            left: 50%;
+            top: 0;
+
+            width: 2px;
+            height: 100%;
+
+            transform: translateX(-50%);
+
+            background:
+                linear-gradient(
+                    to bottom,
+                    transparent,
+                    #00f7ff,
+                    #8a2be2,
+                    transparent
+                );
+
+            box-shadow: 0 0 12px #00f7ff;
+        }
+
+        .timeline-item {
+            width: 50%;
+            padding: 15px 40px;
+
+            position: relative;
+
+            opacity: 0;
+            transform: translateY(40px);
+
+            transition: .7s ease;
+        }
+
+        .timeline-item.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .timeline-item:nth-child(odd) {
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) {
+            margin-left: 50%;
+        }
+
+        .timeline-dot {
+            position: absolute;
+
+            top: 28px;
+
+            width: 15px;
+            height: 15px;
+
+            border-radius: 50%;
+
+            background: #00f7ff;
+
+            box-shadow:
+                0 0 10px #00f7ff,
+                0 0 20px #00f7ff;
+        }
+
+        .timeline-item:nth-child(odd)
+        .timeline-dot {
+            right: -7px;
+        }
+
+        .timeline-item:nth-child(even)
+        .timeline-dot {
+            left: -7px;
+        }
+
+        .timeline-content {
+            padding: 22px;
+
+            border-radius: 18px;
+
+            background: rgba(255,255,255,.04);
+
+            border: 1px solid rgba(255,255,255,.1);
+        }
+
+        .timeline-content h3 {
+            color: #00f7ff;
+            margin-bottom: 8px;
+        }
+
+        .timeline-content p {
+            color: #999;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* MODAL */
+
+        .modal {
+            position: fixed;
+
+            inset: 0;
+
+            display: none;
+
+            align-items: center;
+            justify-content: center;
+
+            padding: 20px;
+
+            background: rgba(0,0,0,.8);
+
+            backdrop-filter: blur(8px);
+
+            z-index: 2000;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            position: relative;
+
+            max-width: 550px;
+            width: 100%;
+
+            padding: 35px;
+
+            border-radius: 25px;
+
+            background: #0b0b0b;
+
+            border: 1px solid #00f7ff;
+
+            box-shadow:
+                0 0 45px rgba(0,247,255,.2);
+
+            animation: popup .3s ease;
+        }
+
+        @keyframes popup {
+            from {
+                transform: scale(.8);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .close-btn {
+            position: absolute;
+
+            top: 15px;
+            right: 20px;
+
+            background: none;
+            border: none;
+
+            color: white;
+
+            font-size: 28px;
+
+            cursor: pointer;
+        }
+
+        .close-btn:hover {
+            color: #00f7ff;
+        }
+
+        .modal-content h2 {
+            color: #00f7ff;
+            margin-bottom: 15px;
+        }
+
+        .modal-content p {
+            color: #aaa;
+            line-height: 1.8;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1000px) {
+
+            .achievements-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .achievement-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 650px) {
+
+            .navbar {
+                padding: 18px 5%;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+
+                position: absolute;
+
+                top: 70px;
+                left: 0;
+
+                width: 100%;
+
+                padding: 25px;
+
+                flex-direction: column;
+
+                align-items: center;
+
+                background: rgba(5,5,5,.97);
+
+                border-bottom:
+                    1px solid rgba(255,255,255,.1);
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .achievements-section {
+                padding: 60px 5%;
+            }
+
+            .achievements-container {
+                grid-template-columns: 1fr;
+            }
+
+            .achievement-stats {
+                grid-template-columns: 1fr;
+            }
+
+            /* Mobile Timeline */
+
+            .timeline::before {
+                left: 8px;
+            }
+
+            .timeline-item,
+            .timeline-item:nth-child(even),
+            .timeline-item:nth-child(odd) {
+
+                width: 100%;
+
+                margin-left: 0;
+
+                padding:
+                    15px 0 15px 35px;
+
+                text-align: left;
+            }
+
+            .timeline-item:nth-child(odd)
+            .timeline-dot,
+            .timeline-item:nth-child(even)
+            .timeline-dot {
+
+                left: 1px;
+                right: auto;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            ANAS.
+        </div>
+
+        <ul class="nav-links" id="navLinks">
+
+            <li>
+                <a href="index.html">Home</a>
+            </li>
+
+            <li>
+                <a href="About.html">About</a>
+            </li>
+
+            <li>
+                <a href="skill.html">Skills</a>
+            </li>
+
+            <li>
+                <a href="Projects.html">Projects</a>
+            </li>
+
+            <li>
+                <a href="Education.html">Education</a>
+            </li>
+
+            <li>
+                <a href="script.js">Services</a>
+            </li>
+
+            <li>
+                <a href="Achievements.html" class="active">Achievements</a>
+            </li>
+
+            <li>
+                <a href="Contact.html">Contact</a>
+            </li>
+
+        </ul>
+
+        <div class="menu-btn" id="menuBtn">
+            ☰
+        </div>
+
+    </nav>
+
+
+    <!-- ACHIEVEMENTS -->
+
+    <section class="achievements-section">
+
+        <div class="section-title">
+
+            <span>My Success</span>
+
+            <h1>Achievements</h1>
+
+            <p>
+                A collection of milestones, certificates, events and
+                experiences that represent my learning and growth.
+            </p>
+
+        </div>
+
+
+        <!-- ACHIEVEMENT CARDS -->
+
+        <div class="achievements-container">
+
+
+            <!-- 01 -->
+
+            <div class="achievement-card">
+
+                <div class="achievement-number">
+                    01
+                </div>
+
+                <div class="achievement-icon">
+                    🏆
+                </div>
+
+                <span class="achievement-year">
+                    2026
+                </span>
+
+                <h2>Web Development</h2>
+
+                <h3>Modern Website Projects</h3>
+
+                <p>
+                    Successfully built modern responsive websites using
+                    HTML, CSS and JavaScript with creative UI designs.
+                </p>
+
+                <button
+                    class="details-btn"
+                    data-title="Web Development Achievement"
+                    data-text="Built multiple responsive web projects including portfolio designs, bakery websites, calculators, to-do lists and futuristic UI concepts."
+                >
+                    View Details →
+                </button>
+
+            </div>
+
+
+            <!-- 02 -->
+
+            <div class="achievement-card">
+
+                <div class="achievement-number">
+                    02
+                </div>
+
+                <div class="achievement-icon">
+                    🎓
+                </div>
+
+                <span class="achievement-year">
+                    2026
+                </span>
+
+                <h2>Software Engineering</h2>
+
+                <h3>Academic Progress</h3>
+
+                <p>
+                    Successfully completed six semesters of Software
+                    Engineering studies and continued learning advanced
+                    technical concepts.
+                </p>
+
+                <button
+                    class="details-btn"
+                    data-title="Academic Achievement"
+                    data-text="Completed six semesters of Software Engineering studies and developed knowledge in software development, networking, requirements engineering and software quality."
+                >
+                    View Details →
+                </button>
+
+            </div>
+
+
+            <!-- 03 -->
+
+            <div class="achievement-card">
+
+                <div class="achievement-number">
+                    03
+                </div>
+
+                <div class="achievement-icon">
+                    📜
+                </div>
+
+                <span class="achievement-year">
+                    2026
+                </span>
+
+                <h2>Job Fair</h2>
+
+                <h3>Professional Experience</h3>
+
+                <p>
+                    Participated in a professional job fair and gained
+                    valuable exposure to companies and career opportunities.
+                </p>
+
+                <button
+                    class="details-btn"
+                    data-title="Job Fair Achievement"
+                    data-text="Participated in a job fair event, connected with professionals and gained valuable experience about career opportunities and the software industry."
+                >
+                    View Details →
+                </button>
+
+            </div>
+
+
+            <!-- 04 -->
+
+            <div class="achievement-card">
+
+                <div class="achievement-number">
+                    04
+                </div>
+
+                <div class="achievement-icon">
+                    🎥
+                </div>
+
+                <span class="achievement-year">
+                    2026
+                </span>
+
+                <h2>Media Lead</h2>
+
+                <h3>Software Synergy Club</h3>
+
+                <p>
+                    Contributed as a Media Lead by working on photography,
+                    videography, video editing and social media content.
+                </p>
+
+                <button
+                    class="details-btn"
+                    data-title="Media Lead Achievement"
+                    data-text="Worked as a Media Lead for the Software Synergy Club, contributing to photography, videography, video editing and social media content."
+                >
+                    View Details →
+                </button>
+
+            </div>
+
+
+            <!-- 05 -->
+
+            <div class="achievement-card">
+
+                <div class="achievement-number">
+                    05
+                </div>
+
+                <div class="achievement-icon">
+                    💻
+                </div>
+
+                <span class="achievement-year">
+                    2026
+                </span>
+
+                <h2>JavaScript Learning</h2>
+
+                <h3>Interactive Development</h3>
+
+                <p>
+                    Expanded web development skills by learning JavaScript
+                    and creating interactive browser-based projects.
+                </p>
+
+                <button
+                    class="details-btn"
+                    data-title="JavaScript Achievement"
+                    data-text="Learned JavaScript fundamentals and applied them to interactive projects such as calculators, task lists, filters, counters, modals and animations."
+                >
+                    View Details →
+                </button>
+
+            </div>
+
+
+            <!-- 06 -->
+
+            <div class="achievement-card">
+
+                <div class="achievement-number">
+                    06
+                </div>
+
+                <div class="achievement-icon">
+                    🚀
+                </div>
+
+                <span class="achievement-year">
+                    2026
+                </span>
+
+                <h2>Project Portfolio</h2>
+
+                <h3>Creative Development</h3>
+
+                <p>
+                    Created a growing collection of modern web projects
+                    focused on responsive design and creative interfaces.
+                </p>
+
+                <button
+                    class="details-btn"
+                    data-title="Project Portfolio Achievement"
+                    data-text="Built and practiced multiple web development projects while continuously improving responsive design, CSS effects, JavaScript interactions and UI skills."
+                >
+                    View Details →
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- STATS -->
+
+        <div class="achievement-stats">
+
+            <div class="stat">
+
+                <h2 class="counter" data-target="6">
+                    0
+                </h2>
+
+                <p>
+                    Major Achievements
+                </p>
+
+            </div>
+
+            <div class="stat">
+
+                <h2 class="counter" data-target="10">
+                    0
+                </h2>
+
+                <p>
+                    Projects
+                </p>
+
+            </div>
+
+            <div class="stat">
+
+                <h2 class="counter" data-target="6">
+                    0
+                </h2>
+
+                <p>
+                    Semesters
+                </p>
+
+            </div>
+
+            <div class="stat">
+
+                <h2 class="counter" data-target="100">
+                    0
+                </h2>
+
+                <p>
+                    Learning %
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- JOURNEY -->
+
+        <div class="journey">
+
+            <div class="journey-title">
+
+                <span>My Growth</span>
+
+                <h2>
+                    Achievement Journey
+                </h2>
+
+            </div>
+
+
+            <div class="timeline">
+
+
+                <div class="timeline-item">
+
+                    <div class="timeline-dot"></div>
+
+                    <div class="timeline-content">
+
+                        <h3>Software Engineering</h3>
+
+                        <p>
+                            Started the journey of learning software
+                            engineering and programming.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="timeline-item">
+
+                    <div class="timeline-dot"></div>
+
+                    <div class="timeline-content">
+
+                        <h3>Web Development</h3>
+
+                        <p>
+                            Started building websites using HTML and CSS
+                            and explored modern responsive design.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="timeline-item">
+
+                    <div class="timeline-dot"></div>
+
+                    <div class="timeline-content">
+
+                        <h3>JavaScript</h3>
+
+                        <p>
+                            Started creating interactive web applications
+                            using JavaScript.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="timeline-item">
+
+                    <div class="timeline-dot"></div>
+
+                    <div class="timeline-content">
+
+                        <h3>Professional Growth</h3>
+
+                        <p>
+                            Participated in events, job fairs and club
+                            activities while building professional skills.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MODAL -->
+
+    <div class="modal" id="modal">
+
+        <div class="modal-content">
+
+            <button class="close-btn" id="closeBtn">
+                ×
+            </button>
+
+            <h2 id="modalTitle">
+                Achievement
+            </h2>
+
+            <p id="modalText">
+                Achievement details.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        /* MOBILE MENU */
+
+        const menuBtn =
+            document.getElementById("menuBtn");
+
+        const navLinks =
+            document.getElementById("navLinks");
+
+        menuBtn.addEventListener("click", () => {
+
+            navLinks.classList.toggle("show");
+
+        });
+
+
+        /* COUNTERS */
+
+        const counters =
+            document.querySelectorAll(".counter");
+
+        const counterObserver =
+            new IntersectionObserver(
+                (entries, observer) => {
+
+                    entries.forEach(entry => {
+
+                        if (!entry.isIntersecting)
+                            return;
+
+                        const counter = entry.target;
+
+                        const target =
+                            Number(
+                                counter.getAttribute(
+                                    "data-target"
+                                )
+                            );
+
+                        let current = 0;
+
+                        const update = () => {
+
+                            const increment =
+                                Math.ceil(
+                                    target / 40
+                                );
+
+                            if (current < target) {
+
+                                current += increment;
+
+                                if (current > target) {
+                                    current = target;
+                                }
+
+                                counter.textContent =
+                                    current;
+
+                                setTimeout(update, 35);
+
+                            }
+
+                        };
+
+                        update();
+
+                        observer.unobserve(counter);
+
+                    });
+
+                },
+                {
+                    threshold: .5
+                }
+            );
+
+
+        counters.forEach(counter => {
+
+            counterObserver.observe(counter);
+
+        });
+
+
+        /* 3D CARD EFFECT */
+
+        const cards =
+            document.querySelectorAll(
+                ".achievement-card"
+            );
+
+        cards.forEach(card => {
+
+            card.addEventListener(
+                "mousemove",
+                (e) => {
+
+                    const rect =
+                        card.getBoundingClientRect();
+
+                    const x =
+                        e.clientX - rect.left;
+
+                    const y =
+                        e.clientY - rect.top;
+
+                    const centerX =
+                        rect.width / 2;
+
+                    const centerY =
+                        rect.height / 2;
+
+                    const rotateX =
+                        ((y - centerY) /
+                        centerY) * -5;
+
+                    const rotateY =
+                        ((x - centerX) /
+                        centerX) * 5;
+
+                    card.style.transform =
+                        `perspective(900px)
+                        rotateX(${rotateX}deg)
+                        rotateY(${rotateY}deg)
+                        translateY(-8px)`;
+
+                }
+            );
+
+
+            card.addEventListener(
+                "mouseleave",
+                () => {
+
+                    card.style.transform =
+                        "perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0)";
+
+                }
+            );
+
+        });
+
+
+        /* MODAL */
+
+        const modal =
+            document.getElementById("modal");
+
+        const modalTitle =
+            document.getElementById("modalTitle");
+
+        const modalText =
+            document.getElementById("modalText");
+
+        const closeBtn =
+            document.getElementById("closeBtn");
+
+        const detailButtons =
+            document.querySelectorAll(
+                ".details-btn"
+            );
+
+
+        detailButtons.forEach(button => {
+
+            button.addEventListener(
+                "click",
+                () => {
+
+                    modalTitle.textContent =
+                        button.getAttribute(
+                            "data-title"
+                        );
+
+                    modalText.textContent =
+                        button.getAttribute(
+                            "data-text"
+                        );
+
+                    modal.classList.add("show");
+
+                }
+            );
+
+        });
+
+
+        /* CLOSE MODAL */
+
+        closeBtn.addEventListener(
+            "click",
+            () => {
+
+                modal.classList.remove("show");
+
+            }
+        );
+
+
+        /* CLICK OUTSIDE */
+
+        modal.addEventListener(
+            "click",
+            (e) => {
+
+                if (e.target === modal) {
+
+                    modal.classList.remove(
+                        "show"
+                    );
+
+                }
+
+            }
+        );
+
+
+        /* ESCAPE KEY */
+
+        document.addEventListener(
+            "keydown",
+            (e) => {
+
+                if (e.key === "Escape") {
+
+                    modal.classList.remove(
+                        "show"
+                    );
+
+                }
+
+            }
+        );
+
+
+        /* TIMELINE ANIMATION */
+
+        const timelineItems =
+            document.querySelectorAll(
+                ".timeline-item"
+            );
+
+        const timelineObserver =
+            new IntersectionObserver(
+                (entries) => {
+
+                    entries.forEach(entry => {
+
+                        if (entry.isIntersecting) {
+
+                            entry.target.classList.add(
+                                "show"
+                            );
+
+                        }
+
+                    });
+
+                },
+                {
+                    threshold: .2
+                }
+            );
+
+
+        timelineItems.forEach(item => {
+
+            timelineObserver.observe(item);
+
+        });
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experience | Anas Khan</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #050505;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* BACKGROUND GLOW */
+
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            width: 330px;
+            height: 330px;
+            border-radius: 50%;
+            filter: blur(110px);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        body::before {
+            background: #00f7ff;
+            left: -130px;
+            top: 10%;
+            opacity: .15;
+        }
+
+        body::after {
+            background: #8a2be2;
+            right: -130px;
+            bottom: 10%;
+            opacity: .18;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            width: 100%;
+            padding: 20px 8%;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+
+            background: rgba(5,5,5,.78);
+            backdrop-filter: blur(15px);
+
+            border-bottom: 1px solid rgba(255,255,255,.1);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #00f7ff;
+            text-shadow: 0 0 15px #00f7ff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links .active {
+            color: #00f7ff;
+            text-shadow: 0 0 10px #00f7ff;
+        }
+
+        .menu-btn {
+            display: none;
+            color: #00f7ff;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        /* EXPERIENCE SECTION */
+
+        .experience-section {
+            padding: 80px 8%;
+            min-height: 100vh;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-title span {
+            color: #00f7ff;
+            font-size: 14px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .section-title h1 {
+            font-size: clamp(42px, 6vw, 70px);
+            margin: 12px 0;
+
+            background: linear-gradient(
+                90deg,
+                #fff,
+                #00f7ff
+            );
+
+            -webkit-background-clip: text;
+             background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-title p {
+            max-width: 680px;
+            margin: auto;
+            color: #999;
+            line-height: 1.7;
+        }
+
+        /* EXPERIENCE TIMELINE */
+
+        .experience-timeline {
+            position: relative;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .experience-timeline::before {
+            content: "";
+
+            position: absolute;
+
+            left: 50%;
+            top: 0;
+
+            width: 3px;
+            height: 100%;
+
+            transform: translateX(-50%);
+
+            background:
+                linear-gradient(
+                    to bottom,
+                    transparent,
+                    #00f7ff,
+                    #8a2be2,
+                    transparent
+                );
+
+            box-shadow: 0 0 15px #00f7ff;
+        }
+
+        /* EXPERIENCE ITEM */
+
+        .experience-item {
+            position: relative;
+
+            width: 50%;
+
+            padding: 20px 45px;
+
+            opacity: 0;
+
+            transform: translateY(50px);
+
+            transition: .8s ease;
+        }
+
+        .experience-item.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .experience-item:nth-child(odd) {
+            left: 0;
+            text-align: right;
+        }
+
+        .experience-item:nth-child(even) {
+            left: 50%;
+            text-align: left;
+        }
+
+        /* DOT */
+
+        .experience-dot {
+            position: absolute;
+
+            top: 35px;
+
+            width: 20px;
+            height: 20px;
+
+            border-radius: 50%;
+
+            background: #00f7ff;
+
+            box-shadow:
+                0 0 10px #00f7ff,
+                0 0 25px #00f7ff;
+
+            z-index: 5;
+        }
+
+        .experience-item:nth-child(odd)
+        .experience-dot {
+            right: -10px;
+        }
+
+        .experience-item:nth-child(even)
+        .experience-dot {
+            left: -10px;
+        }
+
+        /* CARD */
+
+        .experience-card {
+            position: relative;
+
+            padding: 32px;
+
+            border-radius: 23px;
+
+            background: rgba(255,255,255,.05);
+
+            border: 1px solid rgba(255,255,255,.12);
+
+            backdrop-filter: blur(15px);
+
+            transform-style: preserve-3d;
+
+            transition:
+                transform .25s,
+                border .3s,
+                box-shadow .3s;
+
+            overflow: hidden;
+        }
+
+        .experience-card::before {
+            content: "";
+
+            position: absolute;
+
+            width: 150px;
+            height: 150px;
+
+            border-radius: 50%;
+
+            background: #00f7ff;
+
+            filter: blur(80px);
+
+            opacity: 0;
+
+            top: -80px;
+            right: -70px;
+
+            transition: .4s;
+        }
+
+        .experience-card:hover::before {
+            opacity: .2;
+        }
+
+        .experience-card:hover {
+            border-color: #00f7ff;
+
+            box-shadow:
+                0 20px 50px rgba(0,247,255,.15);
+        }
+
+        /* ICON */
+
+        .experience-icon {
+            width: 65px;
+            height: 65px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 18px;
+
+            background: rgba(0,247,255,.08);
+
+            border: 1px solid rgba(0,247,255,.25);
+
+            font-size: 28px;
+
+            margin-bottom: 20px;
+        }
+
+        .experience-item:nth-child(odd)
+        .experience-icon {
+            margin-left: auto;
+        }
+
+        /* DATE */
+
+        .experience-date {
+            display: inline-block;
+
+            padding: 7px 14px;
+
+            border-radius: 20px;
+
+            color: #00f7ff;
+
+            background: rgba(0,247,255,.07);
+
+            border: 1px solid rgba(0,247,255,.2);
+
+            font-size: 12px;
+
+            margin-bottom: 15px;
+        }
+
+        .experience-card h2 {
+            font-size: 23px;
+            margin-bottom: 8px;
+        }
+
+        .experience-card h3 {
+            color: #00f7ff;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .experience-card p {
+            color: #999;
+            line-height: 1.7;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        /* SKILL TAGS */
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .experience-item:nth-child(odd)
+        .skills {
+            justify-content: flex-end;
+        }
+
+        .skills span {
+            padding: 6px 11px;
+
+            border-radius: 20px;
+
+            color: #00f7ff;
+
+            background: rgba(0,247,255,.06);
+
+            border: 1px solid rgba(0,247,255,.18);
+
+            font-size: 11px;
+        }
+
+        /* DETAILS BUTTON */
+
+        .details-btn {
+            margin-top: 20px;
+
+            padding: 10px 18px;
+
+            border-radius: 25px;
+
+            border: 1px solid #00f7ff;
+
+            background: transparent;
+
+            color: #00f7ff;
+
+            cursor: pointer;
+
+            transition: .3s;
+        }
+
+        .details-btn:hover {
+            background: #00f7ff;
+            color: #000;
+
+            box-shadow: 0 0 20px #00f7ff;
+        }
+
+        /* STATS */
+
+        .experience-stats {
+            max-width: 950px;
+
+            margin: 80px auto 0;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 20px;
+        }
+
+        .stat {
+            text-align: center;
+
+            padding: 25px;
+
+            border-radius: 20px;
+
+            background: rgba(255,255,255,.04);
+
+            border: 1px solid rgba(255,255,255,.1);
+
+            transition: .3s;
+        }
+
+        .stat:hover {
+            transform: translateY(-7px);
+            border-color: #00f7ff;
+        }
+
+        .stat h2 {
+            color: #00f7ff;
+            font-size: 35px;
+        }
+
+        .stat p {
+            color: #999;
+            margin-top: 8px;
+            font-size: 13px;
+        }
+
+        /* CTA */
+
+        .cta {
+            max-width: 900px;
+
+            margin: 70px auto 0;
+
+            padding: 45px 30px;
+
+            text-align: center;
+
+            border-radius: 25px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(0,247,255,.08),
+                    rgba(138,43,226,.08)
+                );
+
+            border: 1px solid rgba(0,247,255,.18);
+        }
+
+        .cta h2 {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .cta p {
+            color: #999;
+            margin-bottom: 25px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+
+            padding: 13px 28px;
+
+            border-radius: 30px;
+
+            background: #00f7ff;
+
+            color: #000;
+
+            text-decoration: none;
+
+            font-weight: bold;
+
+            transition: .3s;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 0 25px #00f7ff;
+        }
+
+        /* MODAL */
+
+        .modal {
+            position: fixed;
+
+            inset: 0;
+
+            display: none;
+
+            align-items: center;
+            justify-content: center;
+
+            padding: 20px;
+
+            background: rgba(0,0,0,.8);
+
+            backdrop-filter: blur(8px);
+
+            z-index: 2000;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            position: relative;
+
+            width: 100%;
+            max-width: 550px;
+
+            padding: 35px;
+
+            border-radius: 25px;
+
+            background: #0b0b0b;
+
+            border: 1px solid #00f7ff;
+
+            box-shadow:
+                0 0 45px rgba(0,247,255,.2);
+
+            animation: popup .3s ease;
+        }
+
+        @keyframes popup {
+
+            from {
+                transform: scale(.8);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+        }
+
+        .close-btn {
+            position: absolute;
+
+            top: 15px;
+            right: 20px;
+
+            border: none;
+            background: none;
+
+            color: white;
+
+            font-size: 28px;
+
+            cursor: pointer;
+        }
+
+        .close-btn:hover {
+            color: #00f7ff;
+        }
+
+        .modal-content h2 {
+            color: #00f7ff;
+            margin-bottom: 15px;
+        }
+
+        .modal-content p {
+            color: #aaa;
+            line-height: 1.8;
+        }
+
+        /* TABLET */
+
+        @media (max-width: 1000px) {
+
+            .experience-stats {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 650px) {
+
+            .navbar {
+                padding: 18px 5%;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+
+                position: absolute;
+
+                top: 70px;
+                left: 0;
+
+                width: 100%;
+
+                padding: 25px;
+
+                flex-direction: column;
+
+                align-items: center;
+
+                background: rgba(5,5,5,.97);
+
+                border-bottom:
+                    1px solid rgba(255,255,255,.1);
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .experience-section {
+                padding: 60px 5%;
+            }
+
+            /* MOBILE TIMELINE */
+
+            .experience-timeline::before {
+                left: 10px;
+            }
+
+            .experience-item,
+            .experience-item:nth-child(even),
+            .experience-item:nth-child(odd) {
+
+                width: 100%;
+
+                left: 0;
+
+                padding:
+                    20px 0 20px 40px;
+
+                text-align: left;
+            }
+
+            .experience-item:nth-child(odd)
+            .experience-dot,
+            .experience-item:nth-child(even)
+            .experience-dot {
+
+                left: 0;
+                right: auto;
+            }
+
+            .experience-item:nth-child(odd)
+            .experience-icon {
+                margin-left: 0;
+            }
+
+            .experience-item:nth-child(odd)
+            .skills {
+                justify-content: flex-start;
+            }
+
+            .experience-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .experience-card {
+                padding: 25px;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            ANAS.
+        </div>
+
+        <ul class="nav-links" id="navLinks">
+
+            <li>
+                <a href="index.html">Home</a>
+            </li>
+
+            <li>
+                <a href="About.html">About</a>
+            </li>
+
+            <li>
+                <a href="skill.html">Skills</a>
+            </li>
+
+            <li>
+                <a href="Projects.html">Projects</a>
+            </li>
+
+            <li>
+                <a href="Education.html">Education</a>
+            </li>
+
+            <li>
+                <a href="Services.html">Services</a>
+            </li>
+
+            <li>
+                <a href="Achievements.html">Achievements</a>
+            </li>
+
+            <li>
+                <a href="Experience.html" class="active">
+                    Experience
+                </a>
+            </li>
+
+            <li>
+                <a href="Contact.html">contact</a>
+            </li>
+
+        </ul>
+
+        <div class="menu-btn" id="menuBtn">
+            ☰
+        </div>
+
+    </nav>
+
+
+    <!-- EXPERIENCE -->
+
+    <section class="experience-section">
+
+        <div class="section-title">
+
+            <span>My Professional Journey</span>
+
+            <h1>Experience</h1>
+
+            <p>
+                My journey includes web development, software
+                engineering, media work, events and continuous
+                technical learning.
+            </p>
+
+        </div>
+
+
+        <!-- TIMELINE -->
+
+        <div class="experience-timeline">
+
+
+            <!-- EXPERIENCE 1 -->
+
+            <div class="experience-item">
+
+                <div class="experience-dot"></div>
+
+                <div class="experience-card">
+
+                    <div class="experience-icon">
+                        💻
+                    </div>
+
+                    <span class="experience-date">
+                        2026 - Present
+                    </span>
+
+                    <h2>
+                        Web Developer
+                    </h2>
+
+                    <h3>
+                        Personal Projects
+                    </h3>
+
+                    <p>
+                        Developing modern responsive websites and
+                        interactive web applications while improving
+                        frontend development skills.
+                    </p>
+
+                    <div class="skills">
+
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                        <span>Responsive UI</span>
+
+                    </div>
+
+                    <button
+                        class="details-btn"
+                        data-title="Web Developer"
+                        data-text="Working on personal web development projects and continuously improving frontend skills by building responsive websites, interactive applications and modern UI designs."
+                    >
+                        View Details →
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- EXPERIENCE 2 -->
+
+            <div class="experience-item">
+
+                <div class="experience-dot"></div>
+
+                <div class="experience-card">
+
+                    <div class="experience-icon">
+                        🎥
+                    </div>
+
+                    <span class="experience-date">
+                        2026 - Present
+                    </span>
+
+                    <h2>
+                        Media Lead
+                    </h2>
+
+                    <h3>
+                        Software Synergy Club
+                    </h3>
+
+                    <p>
+                        Working on media activities including photography,
+                        videography, video editing and social media content.
+                    </p>
+
+                    <div class="skills">
+
+                        <span>Photography</span>
+                        <span>Videography</span>
+                        <span>Editing</span>
+                        <span>Social Media</span>
+
+                    </div>
+
+                    <button
+                        class="details-btn"
+                        data-title="Media Lead"
+                        data-text="Working as a Media Lead for the Software Synergy Club and contributing to event coverage, photography, videography, video editing and social media content."
+                    >
+                        View Details →
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- EXPERIENCE 3 -->
+
+            <div class="experience-item">
+
+                <div class="experience-dot"></div>
+
+                <div class="experience-card">
+
+                    <div class="experience-icon">
+                        🚀
+                    </div>
+
+                    <span class="experience-date">
+                        2026
+                    </span>
+
+                    <h2>
+                        Frontend Development
+                    </h2>
+
+                    <h3>
+                        SMIT Learning Journey
+                    </h3>
+
+                    <p>
+                        Learning modern frontend development and applying
+                        concepts through practical coding projects.
+                    </p>
+
+                    <div class="skills">
+
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                        <span>GitHub</span>
+
+                    </div>
+
+                    <button
+                        class="details-btn"
+                        data-title="Frontend Development"
+                        data-text="Learning frontend development through practical projects and improving skills in HTML, CSS, JavaScript, responsive design and GitHub."
+                    >
+                        View Details →
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- EXPERIENCE 4 -->
+
+            <div class="experience-item">
+
+                <div class="experience-dot"></div>
+
+                <div class="experience-card">
+
+                    <div class="experience-icon">
+                        🎪
+                    </div>
+
+                    <span class="experience-date">
+                        2026
+                    </span>
+
+                    <h2>
+                        Event Experience
+                    </h2>
+
+                    <h3>
+                        University Events & Job Fairs
+                    </h3>
+
+                    <p>
+                        Participated in university events and job fairs,
+                        gaining experience in teamwork, communication,
+                        event coverage and professional networking.
+                    </p>
+
+                    <div class="skills">
+
+                        <span>Teamwork</span>
+                        <span>Communication</span>
+                        <span>Networking</span>
+                        <span>Event Media</span>
+
+                    </div>
+
+                    <button
+                        class="details-btn"
+                        data-title="Event Experience"
+                        data-text="Participated in university events and job fairs while developing teamwork, communication, event management and professional networking skills."
+                    >
+                        View Details →
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- EXPERIENCE 5 -->
+
+            <div class="experience-item">
+
+                <div class="experience-dot"></div>
+
+                <div class="experience-card">
+
+                    <div class="experience-icon">
+                        🧑‍💻
+                    </div>
+
+                    <span class="experience-date">
+                        Ongoing
+                    </span>
+
+                    <h2>
+                        Software Engineering Student
+                    </h2>
+
+                    <h3>
+                        Islamia University Peshawar
+                    </h3>
+
+                    <p>
+                        Developing a strong foundation in software
+                        engineering, programming, software development
+                        and computer technologies.
+                    </p>
+
+                    <div class="skills">
+
+                        <span>Software Engineering</span>
+                        <span>Programming</span>
+                        <span>Networking</span>
+                        <span>Development</span>
+
+                    </div>
+
+                    <button
+                        class="details-btn"
+                        data-title="Software Engineering Student"
+                        data-text="Continuing Software Engineering studies while building practical development skills through projects, coding practice and technical learning."
+                    >
+                        View Details →
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- STATS -->
+
+        <div class="experience-stats">
+
+            <div class="stat">
+
+                <h2 class="counter" data-target="5">
+                    0
+                </h2>
+
+                <p>
+                    Experience Areas
+                </p>
+
+            </div>
+
+            <div class="stat">
+
+                <h2 class="counter" data-target="10">
+                    0
+                </h2>
+
+                <p>
+                    Projects
+                </p>
+
+            </div>
+
+            <div class="stat">
+
+                <h2 class="counter" data-target="6">
+                    0
+                </h2>
+
+                <p>
+                    Semesters
+                </p>
+
+            </div>
+
+            <div class="stat">
+
+                <h2 class="counter" data-target="100">
+                    0
+                </h2>
+
+                <p>
+                    Learning %
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- CTA -->
+
+        <div class="cta">
+
+            <h2>
+                Let's Build Something Great
+            </h2>
+
+            <p>
+                I'm always interested in learning, creating and
+                working on exciting projects.
+            </p>
+
+            <a href="#" class="cta-btn">
+                Contact Me →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- MODAL -->
+
+    <div class="modal" id="modal">
+
+        <div class="modal-content">
+
+            <button class="close-btn" id="closeBtn">
+                ×
+            </button>
+
+            <h2 id="modalTitle">
+                Experience
+            </h2>
+
+            <p id="modalText">
+                Experience details.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        /* MOBILE MENU */
+
+        const menuBtn =
+            document.getElementById("menuBtn");
+
+        const navLinks =
+            document.getElementById("navLinks");
+
+        menuBtn.addEventListener("click", () => {
+
+            navLinks.classList.toggle("show");
+
+        });
+
+
+        /* TIMELINE ANIMATION */
+
+        const experienceItems =
+            document.querySelectorAll(
+                ".experience-item"
+            );
+
+        const timelineObserver =
+            new IntersectionObserver(
+                (entries) => {
+
+                    entries.forEach(entry => {
+
+                        if (entry.isIntersecting) {
+
+                            entry.target.classList.add(
+                                "show"
+                            );
+
+                        }
+
+                    });
+
+                },
+                {
+                    threshold: .2
+                }
+            );
+
+
+        experienceItems.forEach(item => {
+
+            timelineObserver.observe(item);
+
+        });
+
+
+        /* COUNTER ANIMATION */
+
+        const counters =
+            document.querySelectorAll(".counter");
+
+        const counterObserver =
+            new IntersectionObserver(
+                (entries, observer) => {
+
+                    entries.forEach(entry => {
+
+                        if (!entry.isIntersecting)
+                            return;
+
+                        const counter =
+                            entry.target;
+
+                        const target =
+                            Number(
+                                counter.getAttribute(
+                                    "data-target"
+                                )
+                            );
+
+                        let current = 0;
+
+                        const updateCounter = () => {
+
+                            const increment =
+                                Math.ceil(
+                                    target / 40
+                                );
+
+                            if (current < target) {
+
+                                current += increment;
+
+                                if (current > target) {
+                                    current = target;
+                                }
+
+                                counter.textContent =
+                                    current;
+
+                                setTimeout(
+                                    updateCounter,
+                                    35
+                                );
+
+                            }
+
+                        };
+
+                        updateCounter();
+
+                        observer.unobserve(counter);
+
+                    });
+
+                },
+                {
+                    threshold: .5
+                }
+            );
+
+
+        counters.forEach(counter => {
+
+            counterObserver.observe(counter);
+
+        });
+
+
+        /* 3D CARD EFFECT */
+
+        const cards =
+            document.querySelectorAll(
+                ".experience-card"
+            );
+
+        cards.forEach(card => {
+
+            card.addEventListener(
+                "mousemove",
+                (e) => {
+
+                    const rect =
+                        card.getBoundingClientRect();
+
+                    const x =
+                        e.clientX - rect.left;
+
+                    const y =
+                        e.clientY - rect.top;
+
+                    const centerX =
+                        rect.width / 2;
+
+                    const centerY =
+                        rect.height / 2;
+
+                    const rotateX =
+                        ((y - centerY) /
+                        centerY) * -5;
+
+                    const rotateY =
+                        ((x - centerX) /
+                        centerX) * 5;
+
+                    card.style.transform =
+                        `perspective(900px)
+                        rotateX(${rotateX}deg)
+                        rotateY(${rotateY}deg)
+                        translateY(-8px)`;
+
+                }
+            );
+
+
+            card.addEventListener(
+                "mouseleave",
+                () => {
+
+                    card.style.transform =
+                        "perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0)";
+
+                }
+            );
+
+        });
+
+
+        /* MODAL */
+
+        const modal =
+            document.getElementById("modal");
+
+        const modalTitle =
+            document.getElementById("modalTitle");
+
+        const modalText =
+            document.getElementById("modalText");
+
+        const closeBtn =
+            document.getElementById("closeBtn");
+
+        const detailButtons =
+            document.querySelectorAll(
+                ".details-btn"
+            );
+
+
+        detailButtons.forEach(button => {
+
+            button.addEventListener(
+                "click",
+                () => {
+
+                    modalTitle.textContent =
+                        button.getAttribute(
+                            "data-title"
+                        );
+
+                    modalText.textContent =
+                        button.getAttribute(
+                            "data-text"
+                        );
+
+                    modal.classList.add("show");
+
+                }
+            );
+
+        });
+
+
+        /* CLOSE MODAL */
+
+        closeBtn.addEventListener(
+            "click",
+            () => {
+
+                modal.classList.remove("show");
+
+            }
+        );
+
+
+        /* CLICK OUTSIDE */
+
+        modal.addEventListener(
+            "click",
+            (e) => {
+
+                if (e.target === modal) {
+
+                    modal.classList.remove(
+                        "show"
+                    );
+
+                }
+
+            }
+        );
+
+
+        /* ESCAPE KEY */
+
+        document.addEventListener(
+            "keydown",
+            (e) => {
+
+                if (e.key === "Escape") {
+
+                    modal.classList.remove(
+                        "show"
+                    );
+
+                }
+
+            }
+        );
+
+    </script>
+
+</body>
+</html>
